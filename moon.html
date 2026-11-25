@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070814">
+  <title>Лунный календарь на месяц — фазы, лунные сутки и титхи | Луна и бури</title>
+  <meta name="description" content="Подробный лунный календарь: фазы Луны на текущий месяц, лунные сутки, титхи, знак зодиака, освещённость и расстояние до Луны. Выберите любой день.">
+  <meta property="og:title" content="Лунный календарь — фазы, лунные сутки и титхи">
+  <meta property="og:description" content="Астрономический лунный календарь с выбором дня и понятными пояснениями.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="moon">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <div class="cosmos" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="cosmos__glow cosmos__glow--one"></div>
+    <div class="cosmos__glow cosmos__glow--two"></div>
+    <div class="cosmos__glow cosmos__glow--three"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="Лунный календарь и магнитные бури — на главную">
+        <span class="brand__mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+            <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+            <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>Луна и бури</strong><span>космический ритм</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="moon.html" data-nav="moon">Лунный календарь</a>
+        <a href="storms.html" data-nav="storms">Магнитные бури</a>
+        <a href="tips.html" data-nav="tips">Советы</a>
+        <a href="about.html" data-nav="about">О сайте</a>
+        <a href="contacts.html" data-nav="contacts">Контакты и FAQ</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header-kp" href="storms.html" data-header-kp aria-label="Текущий Kp-индекс">
+          <i class="header-kp__dot"></i><span class="header-kp__label">Kp</span><strong>—</strong>
+        </a>
+        <a class="header__cta" href="moon.html">Сегодня <span data-icon="arrow"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__grid">
+          <div>
+            <div class="breadcrumbs">
+              <a href="index.html">Главная</a>
+              <span data-icon="chevronRight"></span>
+              <span>Лунный календарь</span>
+            </div>
+            <span class="eyebrow" style="margin-top:22px">Лунный календарь</span>
+            <h1>Луна без мистики: <span class="gradient-text">фазы, сутки и ритм месяца</span></h1>
+            <p class="page-hero__lead">
+              Астрономический расчёт для вашего местного времени: фаза, освещённость, лунный день, титхи и знак зодиака. Выберите любой день в календаре — детали появятся рядом.
+            </p>
+          </div>
+          <div class="page-hero__aside">
+            <div class="moon-hero">
+              <div class="moon-hero__disk" data-current-moon aria-hidden="true"></div>
+              <div class="moon-hero__info">
+                <small>Луна сейчас</small>
+                <strong data-current-phase>—</strong>
+                <span data-current-illum>—</span>
+              </div>
+            </div>
+            <div class="page-hero__chips">
+              <span class="chip chip--violet"><i class="chip__dot"></i> астрономический расчёт</span>
+              <span class="chip"><span data-icon="clock"></span> местное время</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--top" id="calendar">
+      <div class="container">
+        <div class="calendar-layout">
+          <div class="panel calendar-panel reveal">
+            <div class="calendar-head">
+              <div class="calendar-title">
+                <h2 data-month-title>—</h2>
+                <span data-month-year>—</span>
+              </div>
+              <div class="calendar-nav">
+                <button class="icon-btn" type="button" data-cal-prev aria-label="Предыдущий месяц">
+                  <span data-icon="chevronLeft"></span>
+                </button>
+                <button class="btn btn--ghost btn--small" type="button" data-cal-today>Сегодня</button>
+                <button class="icon-btn" type="button" data-cal-next aria-label="Следующий месяц">
+                  <span data-icon="chevronRight"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="calendar-grid" data-calendar-grid role="grid" aria-label="Календарь лунных фаз на месяц"></div>
+
+            <div class="calendar-legend">
+              <span><i class="legend-storm"></i> магнитная буря (Kp ≥ 5)</span>
+              <span><i class="legend-today"></i> сегодня</span>
+              <span><i class="legend-selected"></i> выбранный день</span>
+              <span><span data-icon="info" style="width:12px;height:12px"></span> лунный день — по 30-частной долготной системе</span>
+              <span>показатели дня — на 12:00 местного времени</span>
+            </div>
+          </div>
+
+          <aside class="panel day-panel reveal reveal--delay-1" aria-live="polite">
+            <div class="day-panel__head">
+              <div class="day-panel__date">
+                выбранный день
+                <strong data-day-date>—</strong>
+              </div>
+              <span class="chip" data-day-weekday>—</span>
+            </div>
+
+            <div class="day-panel__moon" data-day-moon aria-hidden="true"></div>
+
+            <div class="day-panel__phase">
+              <h3 data-day-phase>—</h3>
+              <p data-day-phase-sub>—</p>
+            </div>
+
+            <div class="illum-bar" aria-hidden="true"><i data-day-illum-bar></i></div>
+            <div class="illum-label">
+              <span>освещённость</span>
+              <span data-day-illum>—</span>
+            </div>
+
+            <div class="moon-meta">
+              <div class="meta-item">
+                <small>лунный день</small>
+                <strong data-day-ld>—</strong>
+                <span>от новолуния</span>
+              </div>
+              <div class="meta-item">
+                <small>титхи</small>
+                <strong data-day-tithi>—</strong>
+                <span data-day-paksha>—</span>
+              </div>
+              <div class="meta-item">
+                <small>знак Луны</small>
+                <strong data-day-zodiac>—</strong>
+                <span data-day-element>—</span>
+              </div>
+              <div class="meta-item">
+                <small>возраст Луны</small>
+                <strong data-day-age>—</strong>
+                <span>после новолуния</span>
+              </div>
+              <div class="meta-item">
+                <small>расстояние</small>
+                <strong data-day-distance>—</strong>
+                <span data-day-distance-note>до Земли</span>
+              </div>
+              <div class="meta-item">
+                <small>геомагнитный фон</small>
+                <strong data-day-storm>—</strong>
+                <span data-day-storm-note>по Kp-индексу</span>
+              </div>
+            </div>
+
+            <div class="moon-advice" data-day-advice>
+              <strong>Совет дня.</strong> Выберите дату в календаре, чтобы увидеть рекомендацию.
+            </div>
+
+            <div class="day-panel__actions">
+              <a class="btn btn--ghost btn--small" href="storms.html">Бури в этот период <span data-icon="magnet"></span></a>
+              <button class="btn btn--primary btn--small" type="button" data-day-today>Сегодня</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow eyebrow--gold">Главные точки месяца</span>
+            <h2>Фазы этого месяца</h2>
+            <p>Точное время четырёх ключевых фаз — по местному часовому поясу. Расчёт основан на геоцентрических долготах Солнца и Луны.</p>
+          </div>
+          <span class="chip"><span data-icon="clock"></span> <span data-timezone>Europe/Moscow</span></span>
+        </div>
+        <div class="phase-timeline" data-phase-timeline>
+          <div class="empty-state" style="grid-column:1/-1">Рассчитываем фазы месяца…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow">Как читать календарь</span>
+            <h2>Три слоя лунного дня</h2>
+            <p>Мы соединили западную фазу Луны, ведический титхи и знак зодиака. Это разные системы, и они не обязаны совпадать — в этом и есть объём картины.</p>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card reveal">
+            <span class="guide-card__num">01</span>
+            <h3>Фаза Луны</h3>
+            <p>Угол между Солнцем и Луной. Восемь фаз от новолуния до убывающего серпа задают общий тон: старт, действие, пик или завершение.</p>
+          </article>
+          <article class="guide-card reveal reveal--delay-1">
+            <span class="guide-card__num">02</span>
+            <h3>Лунный день и титхи</h3>
+            <p>30 долей по 12° от новолуния. Пятнадцатый день — полнолуние, тридцатый — амавасья. Названия титхи пришли из ведической традиции.</p>
+          </article>
+          <article class="guide-card reveal reveal--delay-2">
+            <span class="guide-card__num">03</span>
+            <h3>Знак зодиака</h3>
+            <p>Эклиптическая долгота Луны в тропическом зодиаке. Знак меняется примерно каждые 2,5 дня и добавляет теме дня свой характер.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-panel__copy">
+            <span class="eyebrow eyebrow--gold">Сверить с космосом</span>
+            <h2>Луна — не единственный сигнал дня</h2>
+            <p>Посмотрите, не совпадает ли выбранная дата с геомагнитной бурей. Иногда лучший план — просто снизить темп.</p>
+            <div class="cta-panel__actions">
+              <a class="btn btn--primary" href="storms.html">Проверить магнитные бури <span data-icon="magnet"></span></a>
+              <a class="btn btn--ghost" href="tips.html">Советы по подготовке <span data-icon="arrow"></span></a>
+            </div>
+          </div>
+          <div class="cta-panel__moon" data-cta-moon aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+                <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+                <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+              </svg>
+            </span>
+            <span class="brand__text"><strong>Луна и бури</strong><span>космический ритм</span></span>
+          </a>
+          <p>Спокойный гид по лунным фазам и геомагнитной обстановке. Данные — из открытых источников, выводы — без паники.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Разделы</h3>
+          <ul>
+            <li><a href="moon.html">Лунный календарь</a></li>
+            <li><a href="storms.html">Магнитные бури</a></li>
+            <li><a href="tips.html">Советы</a></li>
+            <li><a href="about.html">О сайте</a></li>
+            <li><a href="contacts.html">Контакты и FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Навигация</h3>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="moon.html#calendar">Календарь на месяц</a></li>
+            <li><a href="storms.html#forecast">Прогноз бурь</a></li>
+            <li><a href="about.html#sources">Источники данных</a></li>
+            <li><a href="contacts.html#faq">Частые вопросы</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__sources">
+          <h3>Открытые данные</h3>
+          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus.</p>
+          <div class="footer__source-links">
+            <a href="https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a>
+            <a href="https://kp.gfz.de/" target="_blank" rel="noopener noreferrer">GFZ Kp ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-current-year>2026</span> «Луна и бури». Сделано с уважением к вашему ритму.</p>
+        <p class="footer__disclaimer">Сайт носит информационный характер и не является медицинской рекомендацией. При плохом самочувствии обратитесь к врачу.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/moon.js"></script>
+  <script src="assets/js/storms-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/storm-ui.js"></script>
+  <script src="assets/js/calendar.js"></script>
+</body>
+</html>
+

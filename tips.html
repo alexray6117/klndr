@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070814">
+  <title>Советы при магнитных бурях и лунном календаре | Луна и бури</title>
+  <meta name="description" content="Практические советы: как подготовиться к магнитной буре, выстроить сон по фазам Луны, вести дневник самочувствия и не превращать прогноз в тревогу.">
+  <meta property="og:title" content="Советы при магнитных бурях и лунном календаре">
+  <meta property="og:description" content="Мягкие практики для тела, сна и цифровой гигиены в дни геомагнитных бурь.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="tips">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <div class="cosmos" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="cosmos__glow cosmos__glow--one"></div>
+    <div class="cosmos__glow cosmos__glow--two"></div>
+    <div class="cosmos__glow cosmos__glow--three"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="Лунный календарь и магнитные бури — на главную">
+        <span class="brand__mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+            <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+            <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>Луна и бури</strong><span>космический ритм</span></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="moon.html" data-nav="moon">Лунный календарь</a>
+        <a href="storms.html" data-nav="storms">Магнитные бури</a>
+        <a href="tips.html" data-nav="tips">Советы</a>
+        <a href="about.html" data-nav="about">О сайте</a>
+        <a href="contacts.html" data-nav="contacts">Контакты и FAQ</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header-kp" href="storms.html" data-header-kp aria-label="Текущий Kp-индекс">
+          <i class="header-kp__dot"></i><span class="header-kp__label">Kp</span><strong>—</strong>
+        </a>
+        <a class="header__cta" href="moon.html">Сегодня <span data-icon="arrow"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__grid">
+          <div>
+            <div class="breadcrumbs">
+              <a href="index.html">Главная</a>
+              <span data-icon="chevronRight"></span>
+              <span>Советы и рекомендации</span>
+            </div>
+            <span class="eyebrow" style="margin-top:22px">Забота без тревоги</span>
+            <h1>Советы, которые возвращают <span class="gradient-text">чувство контроля</span></h1>
+            <p class="page-hero__lead">
+              Не нужно «пережидать» космос. Достаточно нескольких опор: сон, вода, мягкая нагрузка и честный дневник наблюдений. Выберите то, что подходит вашему дню.
+            </p>
+          </div>
+          <div class="page-hero__aside">
+            <div class="page-hero__chips">
+              <span class="chip chip--green"><i class="chip__dot"></i> практики</span>
+              <span class="chip chip--gold"><span data-icon="shield"></span> подготовка к буре</span>
+              <span class="chip"><span data-icon="moon"></span> лунный ритм</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--top">
+      <div class="container">
+        <div class="filter-row" role="group" aria-label="Фильтр советов">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Все <span class="small" style="opacity:.55" data-tip-count>9</span></button>
+          <button type="button" class="filter-chip" data-filter="storm" aria-pressed="false">Магнитные бури</button>
+          <button type="button" class="filter-chip" data-filter="moon" aria-pressed="false">Сон и Луна</button>
+          <button type="button" class="filter-chip" data-filter="body" aria-pressed="false">Тело</button>
+          <button type="button" class="filter-chip" data-filter="tech" aria-pressed="false">Техника</button>
+          <button type="button" class="filter-chip" data-filter="calm" aria-pressed="false">Спокойствие</button>
+        </div>
+
+        <div class="tips-grid" data-tips-grid>
+          <article class="tip-card" data-category="storm body" style="--tip-color:#ffcf73;--tip-glow:rgba(255,207,115,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="shield"></span>
+              <span class="tip-card__tag">за 24 часа</span>
+            </div>
+            <h3>Подготовьте тело заранее</h3>
+            <p>Если в прогнозе буря класса G2 и выше, у вас есть целый день, чтобы снизить будущую нагрузку.</p>
+            <ul class="tip-card__list">
+              <li>поставьте напоминание пить воду</li>
+              <li>перенесите тяжёлую тренировку</li>
+              <li>приготовьте простой ужин и ранний отбой</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="storm calm" style="--tip-color:#ff9aa8;--tip-glow:rgba(255,118,136,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="pulse"></span>
+              <span class="tip-card__tag">день бури</span>
+            </div>
+            <h3>Мягкий протокол нагрузки</h3>
+            <p>В день бури полезнее не «героически терпеть», а сознательно уменьшить количество раздражителей.</p>
+            <ul class="tip-card__list">
+              <li>работайте короткими блоками по 25 минут</li>
+              <li>сократите кофеин после обеда</li>
+              <li>15 минут тишины без экрана</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="storm tech" style="--tip-color:#8fc6ff;--tip-glow:rgba(121,200,255,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="wave"></span>
+              <span class="tip-card__tag">техника</span>
+            </div>
+            <h3>Связь и важные файлы</h3>
+            <p>Даже слабая буря может добавить помех GPS и коротковолновой связи. Это не повод паниковать, но повод подстраховаться.</p>
+            <ul class="tip-card__list">
+              <li>сохраните документы офлайн</li>
+              <li>держите пауэрбанк заряженным</li>
+              <li>не планируйте критичную передачу на пик</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="moon" style="--tip-color:#ffd58a;--tip-glow:rgba(255,213,138,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="moon"></span>
+              <span class="tip-card__tag">полнолуние</span>
+            </div>
+            <h3>Сон в яркую ночь</h3>
+            <p>В полнолуние сон часто становится чутким — особенно если в комнату попадает свет. Подготовьте спальню заранее.</p>
+            <ul class="tip-card__list">
+              <li>плотные шторы или маска для сна</li>
+              <li>приглушённый свет за час до сна</li>
+              <li>ложитесь на 20–30 минут раньше</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="moon" style="--tip-color:#c4b5ff;--tip-glow:rgba(177,133,255,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="calendar"></span>
+              <span class="tip-card__tag">планирование</span>
+            </div>
+            <h3>Дела по фазе Луны</h3>
+            <p>Растущая Луна хорошо подходит для запуска и накопления, убывающая — для завершения и разбора.</p>
+            <ul class="tip-card__list">
+              <li>новолуние — черновики и планы</li>
+              <li>I четверть — первый решительный шаг</li>
+              <li>III четверть — закрыть и отпустить</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="moon calm" style="--tip-color:#9fb8ff;--tip-glow:rgba(159,184,255,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="sun"></span>
+              <span class="tip-card__tag">вечер</span>
+            </div>
+            <h3>Ритуал завершения дня</h3>
+            <p>Короткий повторяемый ритуал помогает телу понять, что день закончился, независимо от фазы и прогноза.</p>
+            <ul class="tip-card__list">
+              <li>запишите три события дня</li>
+              <li>проветрите спальню</li>
+              <li>уберите телефон за пределы кровати</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="body" style="--tip-color:#75e0b0;--tip-glow:rgba(117,224,176,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="heart"></span>
+              <span class="tip-card__tag">наблюдение</span>
+            </div>
+            <h3>Дневник самочувствия</h3>
+            <p>Один месяц записей даёт больше, чем десять статей. Сравнивайте сон, давление и настроение с Kp-индексом.</p>
+            <ul class="tip-card__list">
+              <li>сон: часы и качество</li>
+              <li>тело: давление, голова, энергия</li>
+              <li>фон: Kp, фаза Луны, события</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="body" style="--tip-color:#8ee6c0;--tip-glow:rgba(142,230,192,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="wave"></span>
+              <span class="tip-card__tag">база</span>
+            </div>
+            <h3>Вода и мягкое питание</h3>
+            <p>В дни бурь организм может быть чувствительнее к обезвоживанию и перепадам сахара. Простые привычки работают надёжнее.</p>
+            <ul class="tip-card__list">
+              <li>стакан воды после пробуждения</li>
+              <li>регулярные небольшие приёмы пищи</li>
+              <li>меньше алкоголя и энергетиков</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" data-category="calm" style="--tip-color:#b8c2ff;--tip-glow:rgba(184,194,255,.1)">
+            <div class="tip-card__top">
+              <span class="tip-card__icon" data-icon="compass"></span>
+              <span class="tip-card__tag">психология</span>
+            </div>
+            <h3>Тревога — не прогноз</h3>
+            <p>Сам прогноз может усиливать тревогу. Полезно отделять «я вижу Kp 6» от «значит, со мной точно случится плохое».</p>
+            <ul class="tip-card__list">
+              <li>формулируйте нейтрально: «возможна усталость»</li>
+              <li>не проверяйте график чаще 2–3 раз в день</li>
+              <li>выберите один конкретный шаг, а не десять</li>
+            </ul>
+          </article>
+        </div>
+        <div class="empty-state" data-tips-empty style="display:none">В этой категории пока нет советов.</div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="panel checklist-panel reveal">
+          <div>
+            <span class="eyebrow eyebrow--gold">Личный протокол</span>
+            <h2>Чек-лист на день бури</h2>
+            <p>Отметьте то, что уже сделали. Это не экзамен: даже два пункта из шести — уже забота о себе.</p>
+            <div class="check-progress">
+              <span>готовность</span>
+              <span class="check-progress__bar"><i data-check-progress></i></span>
+              <span data-check-count>0 / 6</span>
+            </div>
+          </div>
+          <div>
+            <div class="checklist" data-checklist>
+              <label class="check-item">
+                <input type="checkbox" data-check="water">
+                <span class="check-item__box"><span data-icon="check"></span></span>
+                <span class="check-item__text">Поставил(а) бутылку воды на рабочем столе</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="load">
+                <span class="check-item__box"><span data-icon="check"></span></span>
+                <span class="check-item__text">Снизил(а) интенсивность тренировки или тяжёлых задач</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="sleep">
+                <span class="check-item__box"><span data-icon="check"></span></span>
+                <span class="check-item__text">Заложил(а) ранний отбой и убрал(а) экран из спальни</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="food">
+                <span class="check-item__box"><span data-icon="check"></span></span>
+                <span class="check-item__text">Запланировал(а) простой и регулярный приём пищи</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="tech">
+                <span class="check-item__box"><span data-icon="check"></span></span>
+                <span class="check-item__text">Сохранил(а) важные файлы и зарядил(а) пауэрбанк</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="quiet">
+                <span class="check-item__box"><span data-icon="check"></span></span>
+                <span class="check-item__text">Оставил(а) 15 минут тишины без новостей и соцсетей</span>
+              </label>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:10px">
+              <button class="btn btn--ghost btn--small" type="button" data-check-reset>Сбросить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow">Лунный мини-гид</span>
+            <h2>Четыре фазы — четыре разных темпа</h2>
+            <p>Не нужно подстраивать всю жизнь под Луну. Достаточно учитывать общий вектор месяца, когда планируете большие дела.</p>
+          </div>
+          <a class="text-link" href="moon.html">Открыть календарь <span data-icon="arrow"></span></a>
+        </div>
+        <div class="guide-grid guide-grid--four">
+          <article class="guide-card reveal">
+            <span class="guide-card__num">рџЊ‘</span>
+            <h3>Новолуние</h3>
+            <p>Тихое начало. Хорошо для планов, черновиков, восстановления и отказа от лишнего шума.</p>
+          </article>
+          <article class="guide-card reveal reveal--delay-1">
+            <span class="guide-card__num">рџЊ“</span>
+            <h3>Первая четверть</h3>
+            <p>Точка действия. Пора делать первый шаг, но важно не путать решимость с спешкой.</p>
+          </article>
+          <article class="guide-card reveal reveal--delay-2">
+            <span class="guide-card__num">рџЊ•</span>
+            <h3>Полнолуние</h3>
+            <p>Пик освещённости и эмоций. Снижайте информационный шум, берегите сон и избегайте конфликтов.</p>
+          </article>
+          <article class="guide-card reveal reveal--delay-3">
+            <span class="guide-card__num">рџЊ—</span>
+            <h3>Последняя четверть</h3>
+            <p>Завершение. Разбирайте накопленное, закрывайте проекты и отпускайте то, что больше не работает.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="panel" style="padding:28px 30px">
+          <div class="about-split" style="align-items:center">
+            <div>
+              <span class="eyebrow eyebrow--gold">Важная граница</span>
+              <h2 style="margin-top:14px;font-size:clamp(1.6rem,3vw,2.3rem)">Когда прогноз — не главный советчик</h2>
+              <p style="margin-top:12px;color:var(--muted);font-size:.88rem;line-height:1.7">
+                Если головная боль, скачки давления, боль в груди или нарушения ритма сердца повторяются, не списывайте всё на магнитные бури. Обратитесь к врачу: прогноз не заменяет диагностику и лечение.
+              </p>
+            </div>
+            <div class="disclaimer" style="margin:0">
+              <strong>Коротко:</strong> магнитная буря может быть контекстом, но не диагнозом. При выраженных симптомах нужен врач, а не график Kp.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-panel__copy">
+            <span class="eyebrow eyebrow--gold">Проверить прямо сейчас</span>
+            <h2>Посмотрите, какая обстановка сегодня</h2>
+            <p>Откройте прогноз магнитных бурь или лунный календарь. Выберите один шаг из списка — этого достаточно.</p>
+            <div class="cta-panel__actions">
+              <a class="btn btn--primary" href="storms.html">Kp-индекс и график <span data-icon="pulse"></span></a>
+              <a class="btn btn--ghost" href="moon.html">Мой лунный день <span data-icon="moon"></span></a>
+            </div>
+          </div>
+          <div class="cta-panel__moon" data-tips-moon aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+                <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+                <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+              </svg>
+            </span>
+            <span class="brand__text"><strong>Луна и бури</strong><span>космический ритм</span></span>
+          </a>
+          <p>Спокойный гид по лунным фазам и геомагнитной обстановке. Данные — из открытых источников, выводы — без паники.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Разделы</h3>
+          <ul>
+            <li><a href="moon.html">Лунный календарь</a></li>
+            <li><a href="storms.html">Магнитные бури</a></li>
+            <li><a href="tips.html">Советы</a></li>
+            <li><a href="about.html">О сайте</a></li>
+            <li><a href="contacts.html">Контакты и FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Навигация</h3>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="moon.html#calendar">Календарь на месяц</a></li>
+            <li><a href="storms.html#forecast">Прогноз бурь</a></li>
+            <li><a href="about.html#sources">Источники данных</a></li>
+            <li><a href="contacts.html#faq">Частые вопросы</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__sources">
+          <h3>Открытые данные</h3>
+          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus.</p>
+          <div class="footer__source-links">
+            <a href="https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a>
+            <a href="https://kp.gfz.de/" target="_blank" rel="noopener noreferrer">GFZ Kp ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-current-year>2026</span> «Луна и бури». Сделано с уважением к вашему ритму.</p>
+        <p class="footer__disclaimer">Сайт носит информационный характер и не является медицинской рекомендацией. При плохом самочувствии обратитесь к врачу.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/moon.js"></script>
+  <script src="assets/js/storms-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/tips.js"></script>
+</body>
+</html>
+

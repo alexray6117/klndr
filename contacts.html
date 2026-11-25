@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070814">
+  <title>Контакты и FAQ — команда и частые вопросы | Луна и бури</title>
+  <meta name="description" content="Команда проекта «Луна и бури», контакты для обратной связи и ответы на частые вопросы о лунном календаре, Kp-индексе и магнитных бурях.">
+  <meta property="og:title" content="Контакты и FAQ — Луна и бури">
+  <meta property="og:description" content="Напишите команде и найдите ответы о данных, точности и самочувствии.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contacts">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <div class="cosmos" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="cosmos__glow cosmos__glow--one"></div>
+    <div class="cosmos__glow cosmos__glow--two"></div>
+    <div class="cosmos__glow cosmos__glow--three"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="Лунный календарь и магнитные бури — на главную">
+        <span class="brand__mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+            <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+            <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>Луна и бури</strong><span>космический ритм</span></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="moon.html" data-nav="moon">Лунный календарь</a>
+        <a href="storms.html" data-nav="storms">Магнитные бури</a>
+        <a href="tips.html" data-nav="tips">Советы</a>
+        <a href="about.html" data-nav="about">О сайте</a>
+        <a href="contacts.html" data-nav="contacts">Контакты и FAQ</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header-kp" href="storms.html" data-header-kp aria-label="Текущий Kp-индекс">
+          <i class="header-kp__dot"></i><span class="header-kp__label">Kp</span><strong>—</strong>
+        </a>
+        <a class="header__cta" href="moon.html">Сегодня <span data-icon="arrow"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__grid">
+          <div>
+            <div class="breadcrumbs">
+              <a href="index.html">Главная</a>
+              <span data-icon="chevronRight"></span>
+              <span>Контакты и FAQ</span>
+            </div>
+            <span class="eyebrow" style="margin-top:22px">Команда и обратная связь</span>
+            <h1>Давайте сверим <span class="gradient-text">космические часы</span></h1>
+            <p class="page-hero__lead">
+              Мы небольшая команда, которая делает сложные данные понятнее. Напишите, если нашли неточность, хотите предложить тему или просто рассказать, как сайт помогает вашему ритму.
+            </p>
+          </div>
+          <div class="page-hero__aside">
+            <div class="page-hero__chips">
+              <span class="chip chip--green"><i class="chip__dot"></i> отвечаем 2–3 дня</span>
+              <span class="chip"><span data-icon="mail"></span> hello@luna-buri.ru</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--top">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="panel" style="padding:24px">
+            <span class="eyebrow">Команда</span>
+            <h2 style="margin-top:10px;font-size:1.35rem">Кто стоит за проектом</h2>
+            <p style="margin-top:8px;color:var(--muted);font-size:.8rem;line-height:1.65">
+              Три направления: редакция, астрономические расчёты и работа с данными. Всё остальное — любовь к космосу и внимательность к деталям.
+            </p>
+            <div class="team-list" style="margin-top:18px">
+              <div class="team-card">
+                <span class="team-avatar">АМ</span>
+                <div>
+                  <h3>Алина Морозова</h3>
+                  <p>редактор · тексты и сценарии</p>
+                </div>
+              </div>
+              <div class="team-card">
+                <span class="team-avatar">ИС</span>
+                <div>
+                  <h3>Илья Соколов</h3>
+                  <p>астрономия · фазы и эфемериды</p>
+                </div>
+              </div>
+              <div class="team-card">
+                <span class="team-avatar">МЛ</span>
+                <div>
+                  <h3>Марина Лебедева</h3>
+                  <p>данные · NOAA, GFZ и визуализация</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-channels">
+              <a class="contact-channel" href="mailto:hello@luna-buri.ru">
+                <span data-icon="mail"></span>
+                <span><strong>Почта</strong><span>hello@luna-buri.ru</span></span>
+              </a>
+              <a class="contact-channel" href="https://t.me/" target="_blank" rel="noopener noreferrer">
+                <span data-icon="telegram"></span>
+                <span><strong>Telegram</strong><span>@lunaburi</span></span>
+              </a>
+            </div>
+
+            <div class="disclaimer" style="margin-top:14px">
+              <strong>Не для экстренных вопросов.</strong> При остром недомогании вызывайте скорую помощь, а не пишите в редакцию.
+            </div>
+          </div>
+
+          <div class="panel form-panel">
+            <span class="eyebrow eyebrow--gold">Обратная связь</span>
+            <h2 style="margin-top:10px">Напишите нам</h2>
+            <p>Форма откроет ваш почтовый клиент с готовым письмом. Это честный способ связаться без серверной отправки и хранения данных.</p>
+
+            <form class="contact-form" data-contact-form novalidate>
+              <div class="form-field">
+                <label for="contact-name">Ваше имя</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+              </div>
+              <div class="form-field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.ru" required>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="contact-topic">Тема</label>
+                <select id="contact-topic" name="topic">
+                  <option value="Вопрос по данным">Вопрос по данным</option>
+                  <option value="Нашёл(а) неточность">Нашёл(а) неточность</option>
+                  <option value="Предложение по сайту">Предложение по сайту</option>
+                  <option value="Сотрудничество">Сотрудничество</option>
+                  <option value="Другое">Другое</option>
+                </select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="contact-message">Сообщение</label>
+                <textarea id="contact-message" name="message" placeholder="Расскажите, что важно. Если это неточность — приложите ссылку и дату." required></textarea>
+              </div>
+              <label class="form-consent">
+                <input type="checkbox" name="consent" required>
+                <span>Согласен(на) на обработку указанных данных для ответа на обращение.</span>
+              </label>
+              <div class="form-footer">
+                <button class="btn btn--primary" type="submit">Подготовить письмо <span data-icon="send"></span></button>
+                <span class="form-status" data-form-status role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-aside reveal">
+            <span class="eyebrow eyebrow--gold">FAQ</span>
+            <h2>Частые вопросы</h2>
+            <p>Собрали то, что спрашивают чаще всего: о точности фаз, источниках Kp и границах влияния бурь на здоровье.</p>
+            <div class="faq-aside__note">
+              <strong>Не нашли ответ?</strong>
+              <p>Напишите через форму слева или на <a href="mailto:hello@luna-buri.ru" style="color:var(--text-soft);text-decoration:underline;text-underline-offset:2px">hello@luna-buri.ru</a>. Мы дополняем FAQ реальными вопросами.</p>
+            </div>
+          </div>
+
+          <div class="faq-list" data-faq-list>
+            <div class="faq-item is-open">
+              <button class="faq-question" type="button" aria-expanded="true">
+                Насколько точны фазы Луны на сайте?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Мы используем геоцентрические долготы Солнца и Луны по усечённым рядам Meeus. Для фаз точность составляет примерно 1–2 часа, для освещённости — около 0,5%. Время отображается в вашем местном часовом поясе. Расхождения с другими календарями возможны из-за разных алгоритмов и часовых поясов.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Откуда берутся данные о магнитных бурях?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Основной источник — публичные JSON-продукты NOAA Space Weather Prediction Center: наблюдённый планетарный Kp-индекс и трёхдневный прогноз. Если NOAA недоступен, сайт пытается получить nowcast GFZ Potsdam, затем использует последние сохранённые данные. В крайнем случае включается явно помеченный демо-режим.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Что такое Kp-индекс и класс G?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Kp — планетарный индекс геомагнитной активности по трёхчасовым интервалам, от 0 до 9. Значения от 5 соответствуют буре: G1 — слабая, G2 — умеренная, G3 — сильная, G4 — очень сильная, G5 — экстремальная. Чем выше Kp, тем вероятнее помехи связи и выраженнее нагрузка на чувствительных людей.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Почему иногда показывается демо-прогноз?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Если браузер не может получить данные NOAA или GFZ (нет сети, блокировка, сбой сервиса), сайт не должен выглядеть пустым. Мы показываем демонстрационные значения, но всегда явно помечаем их как «Демо-данные» и указываем причину. Это позволяет проверить интерфейс без риска принять вымышленные цифры за реальные.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Может ли магнитная буря ухудшить самочувствие?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>У части людей геомагнитные возмущения совпадают с головной болью, усталостью, нарушениями сна и изменениями давления. При этом индивидуальная реакция сильно различается, а причинно-следственная связь изучена не до конца. Мы даём контекст и мягкие практики, но не утверждаем, что буря обязательно вызовет симптом.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Нужно ли заранее пить лекарства?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Нет. Сайт не даёт медицинских рекомендаций и не заменяет врача. Если у вас есть хронические заболевания, схему лечения обсуждайте только со специалистом. Прогноз бурь может помочь выбрать более щадящий режим дня, но не является показанием к приёму препаратов.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Почему лунный день не совпадает с другим сайтом?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Лунные сутки в разных традициях считают по-разному: от новолуния, от восхода Луны или по 30-частной долготной системе (титхи). Мы используем систему титхи: 30 долей по 12° от новолуния. Кроме того, на результат влияет часовой пояс и точность эфемерид. Поэтому номер дня может отличаться на 1 — это нормально.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Можно ли пользоваться сайтом без интернета?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Лунная часть рассчитывается прямо в браузере, поэтому фазы и календарь доступны без сети после загрузки страницы. Геомагнитные данные требуют подключения, но последний успешный ответ кэшируется на несколько часов. Если сети нет совсем, отображается демо-режим с явной пометкой.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-panel__copy">
+            <span class="eyebrow eyebrow--gold">Спасибо, что вы здесь</span>
+            <h2>Хороший прогноз — тот, после которого спокойнее</h2>
+            <p>Если сайт помог вам выбрать более мягкий ритм дня, это уже результат. Берегите себя и не забывайте сверяться с телом, а не только с графиком.</p>
+            <div class="cta-panel__actions">
+              <a class="btn btn--primary" href="index.html">На главную <span data-icon="arrow"></span></a>
+              <a class="btn btn--ghost" href="moon.html">Лунный календарь <span data-icon="moon"></span></a>
+            </div>
+          </div>
+          <div class="cta-panel__moon" data-contact-moon aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+                <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+                <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+              </svg>
+            </span>
+            <span class="brand__text"><strong>Луна и бури</strong><span>космический ритм</span></span>
+          </a>
+          <p>Спокойный гид по лунным фазам и геомагнитной обстановке. Данные — из открытых источников, выводы — без паники.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Разделы</h3>
+          <ul>
+            <li><a href="moon.html">Лунный календарь</a></li>
+            <li><a href="storms.html">Магнитные бури</a></li>
+            <li><a href="tips.html">Советы</a></li>
+            <li><a href="about.html">О сайте</a></li>
+            <li><a href="contacts.html">Контакты и FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Навигация</h3>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="moon.html#calendar">Календарь на месяц</a></li>
+            <li><a href="storms.html#forecast">Прогноз бурь</a></li>
+            <li><a href="about.html#sources">Источники данных</a></li>
+            <li><a href="contacts.html#faq">Частые вопросы</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__sources">
+          <h3>Открытые данные</h3>
+          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus.</p>
+          <div class="footer__source-links">
+            <a href="https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a>
+            <a href="https://kp.gfz.de/" target="_blank" rel="noopener noreferrer">GFZ Kp ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-current-year>2026</span> «Луна и бури». Сделано с уважением к вашему ритму.</p>
+        <p class="footer__disclaimer">Сайт носит информационный характер и не является медицинской рекомендацией. При плохом самочувствии обратитесь к врачу.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/moon.js"></script>
+  <script src="assets/js/storms-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/contacts.js"></script>
+</body>
+</html>
+

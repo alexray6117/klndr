@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070814">
+  <title>Лунный календарь и магнитные бури — ваш гид в космическом ритме</title>
+  <meta name="description" content="Фазы Луны, лунные сутки, Kp-индекс и прогноз магнитных бурь из открытых источников NOAA. Понятный гид по космическому ритму, самочувствию и повседневным планам.">
+  <meta property="og:title" content="Лунный календарь и магнитные бури — ваш гид в космическом ритме">
+  <meta property="og:description" content="Луна, лунные сутки и геомагнитная обстановка в одном спокойном интерфейсе.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <div class="cosmos" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="cosmos__glow cosmos__glow--one"></div>
+    <div class="cosmos__glow cosmos__glow--two"></div>
+    <div class="cosmos__glow cosmos__glow--three"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="Лунный календарь и магнитные бури — на главную">
+        <span class="brand__mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+            <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+            <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Луна и бури</strong>
+          <span>космический ритм</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="moon.html" data-nav="moon">Лунный календарь</a>
+        <a href="storms.html" data-nav="storms">Магнитные бури</a>
+        <a href="tips.html" data-nav="tips">Советы</a>
+        <a href="about.html" data-nav="about">О сайте</a>
+        <a href="contacts.html" data-nav="contacts">Контакты и FAQ</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header-kp" href="storms.html" data-header-kp aria-label="Текущий Kp-индекс">
+          <i class="header-kp__dot"></i><span class="header-kp__label">Kp</span><strong>—</strong>
+        </a>
+        <a class="header__cta" href="moon.html">Сегодня <span data-icon="arrow"></span></a>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-parallax>
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <div class="hero__date">
+              <span data-icon="calendar"></span>
+              <span data-current-date>сегодня</span>
+              <span aria-hidden="true">·</span>
+              <span>местное время</span>
+            </div>
+            <h1>
+              Луна и магнитные бури.
+              <em class="gradient-text">Ваш космический ритм.</em>
+            </h1>
+            <p class="hero__lead">
+              Фазы Луны, лунные сутки, Kp-индекс и прогноз геомагнитных бурь — понятно, вовремя и без лишней тревоги. Настройтесь на день, который уже происходит.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="moon.html">
+                Открыть лунный календарь <span class="icon icon--arrow" data-icon="arrow"></span>
+              </a>
+              <a class="btn btn--ghost" href="storms.html">
+                Смотреть магнитные бури <span data-icon="magnet"></span>
+              </a>
+            </div>
+            <div class="hero__meta">
+              <span><span data-icon="shield"></span> Данные NOAA SWPC</span>
+              <span><span data-icon="refresh"></span> Автообновление</span>
+              <span><span data-icon="heart"></span> Без паники и лишних страхов</span>
+            </div>
+          </div>
+
+          <div class="hero__visual">
+            <div class="orbit-stage" aria-label="Луна в окружении орбит">
+              <div class="orbit orbit--one"><i class="orbit__planet"></i></div>
+              <div class="orbit orbit--two"><i class="orbit__planet"></i></div>
+              <div class="orbit orbit--three"><i class="orbit__planet"></i></div>
+              <span class="orbit-label orbit-label--top">орбита Луны</span>
+              <span class="orbit-label orbit-label--bottom">384 400 км</span>
+
+              <div class="float-card float-card--phase">
+                <span class="float-card__icon" data-icon="moon"></span>
+                <span class="float-card__text">
+                  <small>фаза сегодня</small>
+                  <strong data-hero-phase>—</strong>
+                  <span data-hero-illum>—</span>
+                </span>
+              </div>
+
+              <div class="hero-moon" data-hero-moon aria-hidden="true"></div>
+
+              <div class="float-card float-card--kp">
+                <span class="float-card__icon" data-icon="pulse"></span>
+                <span class="float-card__text">
+                  <small>геомагнитный фон</small>
+                  <strong><span data-hero-kp>—</span> Kp</strong>
+                  <span data-hero-kp-label>загрузка</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="stat">
+            <div class="stat__label"><span data-icon="moon"></span> Фаза Луны</div>
+            <div class="stat__value" data-stat-phase>—</div>
+            <div class="stat__sub" data-stat-phase-sub>рассчитываем положение Луны</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label"><span data-icon="calendar"></span> Лунный день</div>
+            <div class="stat__value stat__value--accent" data-stat-day>—</div>
+            <div class="stat__sub" data-stat-tithi>титхи</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label"><span data-icon="pulse"></span> Kp сейчас</div>
+            <div class="stat__value" data-stat-kp>—</div>
+            <div class="stat__sub" data-stat-kp-sub>геомагнитная обстановка</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label"><span data-icon="magnet"></span> Ближайшая буря</div>
+            <div class="stat__value" data-stat-storm>—</div>
+            <div class="stat__sub" data-stat-storm-sub>прогноз на 3 дня</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--top">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow">Два ритма — один день</span>
+            <h2>Сегодня в двух ритмах</h2>
+            <p>Луна задаёт эмоциональный фон, геомагнитное поле — ресурс тела. Смотрите на оба сигнала вместе, чтобы планировать день мягче.</p>
+          </div>
+          <a class="text-link" href="moon.html">Полный лунный календарь <span data-icon="arrowUpRight"></span></a>
+        </div>
+
+        <div class="today-grid">
+          <article class="panel rhythm-card rhythm-card--moon reveal">
+            <div class="rhythm-card__top">
+              <div class="rhythm-card__identity">
+                <span class="rhythm-card__icon" data-icon="moon"></span>
+                <div>
+                  <h3 class="rhythm-card__title">Лунный ритм</h3>
+                  <p class="rhythm-card__sub">фаза, сутки и знак зодиака</p>
+                </div>
+              </div>
+              <span class="chip chip--gold"><i class="chip__dot"></i> сегодня</span>
+            </div>
+
+            <div class="rhythm-card__main">
+              <div class="rhythm-moon" data-home-moon aria-hidden="true"></div>
+              <div>
+                <h3 class="rhythm-card__phase" data-home-phase>—</h3>
+                <p class="rhythm-card__phase-sub" data-home-phase-sub>Освещённость и положение Луны</p>
+                <div class="rhythm-facts">
+                  <span><strong data-home-illum>—</strong> освещено</span>
+                  <span><strong data-home-day>—</strong> лунный день</span>
+                  <span><strong data-home-zodiac>—</strong> Луна</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="week-strip" data-week-strip aria-label="Фазы Луны на неделю"></div>
+
+            <div class="rhythm-card__footer">
+              <a class="text-link" href="moon.html">Подробнее о сегодняшнем дне <span data-icon="arrow"></span></a>
+              <span class="small muted" data-today-tithi>титхи</span>
+            </div>
+          </article>
+
+          <article class="panel rhythm-card rhythm-card--storm reveal reveal--delay-1">
+            <div class="rhythm-card__top">
+              <div class="rhythm-card__identity">
+                <span class="rhythm-card__icon" data-icon="magnet"></span>
+                <div>
+                  <h3 class="rhythm-card__title">Геомагнитный фон</h3>
+                  <p class="rhythm-card__sub">Kp-индекс и ближайший прогноз</p>
+                </div>
+              </div>
+              <span class="source-status" data-home-source><i class="source-status__dot"></i> загрузка</span>
+            </div>
+
+            <div class="rhythm-card__main">
+              <div class="storm-now">
+                <div class="storm-now__kp" data-home-kp-ring>
+                  <strong data-home-kp>—</strong>
+                  <span>Kp-индекс</span>
+                </div>
+                <div class="storm-now__info">
+                  <h3 data-home-kp-label>Определяем обстановку</h3>
+                  <p data-home-kp-health>Данные NOAA загружаются автоматически.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="spark-wrap">
+              <div class="spark-label"><span>−24 часа</span><span>сейчас</span><span>+30 часов</span></div>
+              <div data-home-spark style="height:64px"></div>
+            </div>
+
+            <div class="rhythm-card__footer">
+              <a class="text-link" href="storms.html">График и прогноз на 3 дня <span data-icon="arrow"></span></a>
+              <span class="small muted" data-home-storm-note>NOAA SWPC</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow eyebrow--gold">Навигация по сайту</span>
+            <h2>Пять навигаторов по вашему ритму</h2>
+            <p>Всё, что нужно, чтобы сверить планы с Луной, подготовиться к буре и понять, что происходит с самочувствием.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <a class="feature-card feature-card--moon feature-card--wide reveal" href="moon.html">
+            <div class="feature-card__top">
+              <span class="feature-card__icon" data-icon="moon"></span>
+              <span class="feature-card__index">01 / LUNA</span>
+            </div>
+            <h3>Лунный календарь</h3>
+            <p>Фазы Луны на месяц, лунные сутки, титхи, знак зодиака и освещённость. Выберите любой день — и получите спокойный, понятный разбор без эзотерического тумана.</p>
+            <span class="feature-card__link">Выбрать день <span data-icon="arrowUpRight"></span></span>
+          </a>
+
+          <a class="feature-card feature-card--storm reveal reveal--delay-1" href="storms.html">
+            <div class="feature-card__top">
+              <span class="feature-card__icon" data-icon="magnet"></span>
+              <span class="feature-card__index">02 / Kp</span>
+            </div>
+            <h3>Магнитные бури</h3>
+            <p>Kp-индекс, класс G1–G5, график и тепловая карта. Данные NOAA SWPC, понятная шкала влияния на здоровье и технику.</p>
+            <span class="feature-card__link">Смотреть обстановку <span data-icon="arrowUpRight"></span></span>
+          </a>
+
+          <a class="feature-card feature-card--tips reveal" href="tips.html">
+            <div class="feature-card__top">
+              <span class="feature-card__icon" data-icon="heart"></span>
+              <span class="feature-card__index">03 / CARE</span>
+            </div>
+            <h3>Советы и рекомендации</h3>
+            <p>Как подготовиться к буре, выстроить сон по Луне и не превратить прогноз в источник тревоги.</p>
+            <span class="feature-card__link">Забрать практики <span data-icon="arrowUpRight"></span></span>
+          </a>
+
+          <a class="feature-card feature-card--about reveal reveal--delay-1" href="about.html">
+            <div class="feature-card__top">
+              <span class="feature-card__icon" data-icon="orbit"></span>
+              <span class="feature-card__index">04 / ABOUT</span>
+            </div>
+            <h3>О сайте</h3>
+            <p>Концепция, источники, методика расчётов и честные границы того, что прогноз может и чего не может.</p>
+            <span class="feature-card__link">Как это работает <span data-icon="arrowUpRight"></span></span>
+          </a>
+
+          <a class="feature-card feature-card--contacts reveal reveal--delay-2" href="contacts.html">
+            <div class="feature-card__top">
+              <span class="feature-card__icon" data-icon="users"></span>
+              <span class="feature-card__index">05 / CONTACT</span>
+            </div>
+            <h3>Контакты и FAQ</h3>
+            <p>Команда проекта, обратная связь и ответы на частые вопросы о данных, точности и самочувствии.</p>
+            <span class="feature-card__link">Написать нам <span data-icon="arrowUpRight"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow">Космическая повестка</span>
+            <h2>Ближайшие события</h2>
+            <p>Главные фазы Луны и ожидаемые геомагнитные бури — в одной хронологии.</p>
+          </div>
+          <a class="text-link" href="moon.html">Все фазы месяца <span data-icon="arrow"></span></a>
+        </div>
+        <div class="panel events-panel reveal" id="home-events">
+          <div class="empty-state">Собираем астрономические события…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-split">
+          <div class="about-visual reveal">
+            <svg class="magnetosphere" viewBox="0 0 520 440" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="earthGrad" cx="36%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#a9c9ff"/>
+                  <stop offset="48%" stop-color="#4d7ed6"/>
+                  <stop offset="100%" stop-color="#182b6b"/>
+                </radialGradient>
+                <linearGradient id="fieldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8f9dff" stop-opacity=".8"/>
+                  <stop offset="100%" stop-color="#b185ff" stop-opacity=".12"/>
+                </linearGradient>
+                <linearGradient id="sunWind" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffd58a" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#ffd58a" stop-opacity=".7"/>
+                </linearGradient>
+                <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="8" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <circle cx="260" cy="220" r="175" stroke="rgba(159,173,255,.1)"/>
+              <ellipse cx="260" cy="220" rx="220" ry="126" stroke="rgba(159,173,255,.12)" transform="rotate(-14 260 220)"/>
+              <ellipse cx="260" cy="220" rx="190" ry="94" stroke="rgba(159,173,255,.08)" transform="rotate(18 260 220)" stroke-dasharray="3 7"/>
+
+              <path d="M18 206c62-40 102-30 138-4M18 232c70 8 100 34 134 18" stroke="url(#sunWind)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 8"/>
+              <circle cx="27" cy="195" r="14" fill="#ffd58a" opacity=".14" filter="url(#softGlow)"/>
+              <circle cx="27" cy="195" r="6" fill="#ffd58a" opacity=".8"/>
+
+              <path d="M343 112c66-25 118 5 144 56 24 47 4 105-42 147-45 41-108 50-151 20-31-22-42-59-32-95 10-35 35-62 47-91 9-23 10-31 34-37Z" stroke="url(#fieldGrad)" stroke-width="1.6"/>
+              <path d="M330 137c43-20 86-3 108 36 21 37 8 82-27 108-38 28-85 24-108-5-19-24-16-54-3-80 12-24 19-51 30-59Z" stroke="url(#fieldGrad)" stroke-width="1.2" opacity=".75"/>
+              <path d="M298 158c24-20 54-22 78 2 22 22 22 59 3 82-21 25-57 28-77 8-17-18-14-45-10-61 3-13 3-28 6-31Z" stroke="url(#fieldGrad)" stroke-width="1" opacity=".5"/>
+
+              <circle cx="260" cy="220" r="52" fill="url(#earthGrad)" filter="url(#softGlow)"/>
+              <path d="M232 198c13-8 31-10 45-3 9 5 10 13 2 17-9 5-16 2-24 7-9 5-20 2-26-5-4-6-2-12 3-16Z" fill="#82c0a1" opacity=".62"/>
+              <path d="M246 236c8-4 17-2 25 2 7 4 15 2 20 6-5 7-14 12-24 11-10-1-19-7-24-13-2-2-1-4 3-6Z" fill="#82c0a1" opacity=".5"/>
+              <path d="M221 221c-7 1-12 8-11 16 1 9 9 15 18 14 8-1 13-6 15-13" stroke="rgba(180,220,255,.45)" stroke-width="1.2" stroke-linecap="round"/>
+
+              <circle cx="411" cy="100" r="2" fill="#fff" opacity=".7"/>
+              <circle cx="92" cy="334" r="1.6" fill="#fff" opacity=".5"/>
+              <circle cx="466" cy="301" r="1.8" fill="#fff" opacity=".6"/>
+              <circle cx="131" cy="95" r="1.4" fill="#fff" opacity=".45"/>
+            </svg>
+            <span class="about-visual__badge"><span data-icon="info"></span> два независимых сигнала — один спокойный вывод</span>
+          </div>
+
+          <div class="about-copy reveal reveal--delay-1">
+            <span class="eyebrow">Зачем это вместе</span>
+            <h2>Луна — про ритм. Магнитное поле — про ресурс.</h2>
+            <p>
+              Астрономические ритмы и космическая погода влияют на нас по-разному: Луна — через свет, приливы и режим сна, геомагнитное поле — через давление, сон и вегетативную нервную систему. Мы не обещаем предсказать каждый симптом. Мы даём понятную картину, чтобы вы могли заранее выбрать более щадящий сценарий дня.
+            </p>
+            <ul class="about-list">
+              <li>
+                <span class="about-list__num">01</span>
+                <div>
+                  <h3>Данные, а не догадки</h3>
+                  <p>Фазы Луны рассчитываются астрономически, Kp-индекс приходит из NOAA SWPC. Источник и время обновления всегда видны.</p>
+                </div>
+              </li>
+              <li>
+                <span class="about-list__num">02</span>
+                <div>
+                  <h3>Спокойный язык</h3>
+                  <p>Без апокалиптических заголовков. Только шкала, контекст и конкретные шаги, которые действительно в вашей власти.</p>
+                </div>
+              </li>
+              <li>
+                <span class="about-list__num">03</span>
+                <div>
+                  <h3>Уважение к самочувствию</h3>
+                  <p>Прогноз — не диагноз. Сайт помогает заметить закономерности, но не заменяет врача и не объясняет каждый симптом.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="hero__actions">
+              <a class="btn btn--ghost btn--small" href="about.html">О проекте и методике <span data-icon="arrow"></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow eyebrow--gold">Мягкая практика</span>
+            <h2>Три привычки для ритмичного дня</h2>
+            <p>Маленькие действия, которые работают лучше, чем попытка контролировать космос.</p>
+          </div>
+          <a class="text-link" href="tips.html">Все советы <span data-icon="arrow"></span></a>
+        </div>
+        <div class="tip-preview-grid">
+          <article class="tip-preview reveal">
+            <span class="tip-preview__icon" style="--tip-color:var(--gold)" data-icon="sun"></span>
+            <h3>Сон по фазе</h3>
+            <p>В полнолуние закладывайте больше времени на засыпание: приглушите свет за час до сна и уберите экраны.</p>
+          </article>
+          <article class="tip-preview reveal reveal--delay-1">
+            <span class="tip-preview__icon" style="--tip-color:var(--indigo)" data-icon="shield"></span>
+            <h3>День бури — не день подвигов</h3>
+            <p>Перенесите тяжёлые тренировки и публичные выступления, если Kp выше 6. Вода, паузы и свежий воздух важнее.</p>
+          </article>
+          <article class="tip-preview reveal reveal--delay-2">
+            <span class="tip-preview__icon" style="--tip-color:var(--green)" data-icon="heart"></span>
+            <h3>Дневник самочувствия</h3>
+            <p>Отмечайте сон, давление и настроение рядом с Kp. Через месяц вы увидите личные закономерности, а не общие обещания.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-panel__copy">
+            <span class="eyebrow eyebrow--gold">Ваш следующий шаг</span>
+            <h2>Посмотрите, что говорит космос именно сегодня</h2>
+            <p>Откройте лунный календарь или проверьте геомагнитный прогноз. Это займёт меньше минуты — а день может стать спокойнее.</p>
+            <div class="cta-panel__actions">
+              <a class="btn btn--primary" href="moon.html">Мой лунный день <span data-icon="arrow"></span></a>
+              <a class="btn btn--ghost" href="storms.html">Проверить Kp <span data-icon="pulse"></span></a>
+            </div>
+          </div>
+          <div class="cta-panel__moon" data-cta-moon aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html">
+            <span class="brand__mark">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="11" stroke="rgba(208,213,255,.28)"/>
+                <path d="M20.7 9.8a8 8 0 1 0 0 12.4 9.4 9.4 0 0 1 0-12.4Z" fill="#e9ddff"/>
+                <circle cx="25.7" cy="7.4" r="1.5" fill="#ffd58a"/>
+              </svg>
+            </span>
+            <span class="brand__text"><strong>Луна и бури</strong><span>космический ритм</span></span>
+          </a>
+          <p>Спокойный гид по лунным фазам и геомагнитной обстановке. Данные — из открытых источников, выводы — без паники.</p>
+        </div>
+
+        <div class="footer__col">
+          <h3>Разделы</h3>
+          <ul>
+            <li><a href="moon.html">Лунный календарь</a></li>
+            <li><a href="storms.html">Магнитные бури</a></li>
+            <li><a href="tips.html">Советы</a></li>
+            <li><a href="about.html">О сайте</a></li>
+            <li><a href="contacts.html">Контакты и FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3>Навигация</h3>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="moon.html#calendar">Календарь на месяц</a></li>
+            <li><a href="storms.html#forecast">Прогноз бурь</a></li>
+            <li><a href="about.html#sources">Источники данных</a></li>
+            <li><a href="contacts.html#faq">Частые вопросы</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col footer__sources">
+          <h3>Открытые данные</h3>
+          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus.</p>
+          <div class="footer__source-links">
+            <a href="https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a>
+            <a href="https://kp.gfz.de/" target="_blank" rel="noopener noreferrer">GFZ Kp ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span data-current-year>2026</span> «Луна и бури». Сделано с уважением к вашему ритму.</p>
+        <p class="footer__disclaimer">Сайт носит информационный характер и не является медицинской рекомендацией. При плохом самочувствии обратитесь к врачу.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/moon.js"></script>
+  <script src="assets/js/storms-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/storm-ui.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
+
