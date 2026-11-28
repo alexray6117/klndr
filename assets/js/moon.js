@@ -495,6 +495,8 @@
     const path = moonPath(angle, radius);
     const lit = Math.round(illumination(angle) * 100);
     const useGlow = opts.glow !== false;
+    // Тёмная часть диска берётся из CSS-переменной: тогда она меняется
+    // вместе с темой без перерисовки SVG.
     const craters = opts.craters === false ? '' : `
       <g clip-path="url(#${clipId})" opacity=".2" fill="#8d7d61">
         <circle cx="-16" cy="-12" r="7"/><circle cx="17" cy="9" r="9"/>
@@ -519,7 +521,7 @@
           <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>` : ''}
       </defs>
-      <circle cx="0" cy="0" r="${radius + 0.6}" fill="#141731" stroke="rgba(255,255,255,.10)"/>
+      <circle cx="0" cy="0" r="${radius + 0.6}" fill="var(--moon-limb, #141731)" stroke="rgb(var(--tint, 255 255 255) / .10)"/>
       <g${mirror}>
         <path d="${path}" fill="url(#${gradId})"${useGlow ? ` filter="url(#${glowId})"` : ''}/>
         ${craters}

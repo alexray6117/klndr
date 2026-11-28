@@ -192,11 +192,12 @@
       container.innerHTML = '<div class="empty-state" style="grid-column:1/-1">В этом месяце фазы не найдены.</div>';
       return;
     }
+    // Ссылки на CSS-переменные: цвета фаз переключаются вместе с темой.
     const colors = {
-      'new': '#9aa5d6',
-      'first-quarter': '#9fb8ff',
-      'full': '#ffd58a',
-      'last-quarter': '#c8b6ff'
+      'new': 'var(--muted-2, #9aa5d6)',
+      'first-quarter': 'var(--indigo, #9fb8ff)',
+      'full': 'var(--gold, #ffd58a)',
+      'last-quarter': 'var(--violet, #c8b6ff)'
     };
     container.innerHTML = phases.map((event) => {
       const date = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(event.date);

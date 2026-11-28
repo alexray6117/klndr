@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/theme-init.js"></script>
 </head>
 <body data-page="storms">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -48,6 +49,14 @@
         <a href="contacts.html" data-nav="contacts">Контакты и FAQ</a>
       </nav>
       <div class="header__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить светлую тему" title="Светлая тема">
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__icon" data-icon="sun"></span>
+            <span class="theme-toggle__icon" data-icon="moon"></span>
+            <span class="theme-toggle__thumb"></span>
+          </span>
+          <span class="theme-toggle__text"><span data-theme-label>Светлая</span></span>
+        </button>
         <a class="header-kp" href="storms.html" data-header-kp aria-label="Текущий Kp-индекс">
           <i class="header-kp__dot"></i><span class="header-kp__label">Kp</span><strong>—</strong>
         </a>

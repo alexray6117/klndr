@@ -23,6 +23,32 @@
       .replace(/"/g, '&quot;');
   }
 
+  function themeToken(name, fallback) {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name);
+    return value && value.trim() ? value.trim() : fallback;
+  }
+
+  function chartTheme() {
+    return {
+      line1: themeToken('--chart-line-1', '#75d9ff'),
+      line2: themeToken('--chart-line-2', '#b49bff'),
+      line3: themeToken('--chart-line-3', '#ff9b84'),
+      area: themeToken('--chart-area', '#8da2ff'),
+      axis: themeToken('--chart-axis', 'rgba(210,218,255,.5)'),
+      axisX: themeToken('--chart-axis-x', 'rgba(205,214,250,.5)'),
+      axisStorm: themeToken('--chart-axis-storm', 'rgba(255,220,180,.75)'),
+      threshold: themeToken('--chart-threshold', 'rgba(255,207,115,.45)'),
+      grid: themeToken('--chart-grid', 'rgba(255,255,255,.08)'),
+      gridStrong: themeToken('--chart-grid-strong', 'rgba(255,255,255,.045)'),
+      now: themeToken('--chart-now', 'rgba(255,255,255,.45)'),
+      nowSoft: themeToken('--chart-now-soft', 'rgba(255,255,255,.35)'),
+      nowLabel: themeToken('--chart-now-label', 'rgba(255,255,255,.7)'),
+      dotCore: themeToken('--chart-dot-core', '#0b0e20'),
+      sparkLine: themeToken('--spark-line', '#9fb1ff'),
+      sparkForecast: themeToken('--spark-forecast', '#ffb37c')
+    };
+  }
+
   function classColor(kp) {
     return global.StormData.classFor(kp).color;
   }
@@ -83,6 +109,7 @@
         }, 180);
       };
       window.addEventListener('resize', handler);
+      window.addEventListener('themechange', handler);
     }
     container._chartModel = model;
     container._chartOptions = opts;
@@ -116,16 +143,17 @@
     });
 
     const uid = 'kp-' + Math.random().toString(36).slice(2, 9);
+    const theme = chartTheme();
     const defs = svgEl('defs');
     const areaGradient = svgEl('linearGradient', { id: uid + '-area', x1: '0', y1: '0', x2: '0', y2: '1' });
-    areaGradient.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#8da2ff', 'stop-opacity': '.34' }));
-    areaGradient.appendChild(svgEl('stop', { offset: '65%', 'stop-color': '#8da2ff', 'stop-opacity': '.08' }));
-    areaGradient.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#8da2ff', 'stop-opacity': '0' }));
+    areaGradient.appendChild(svgEl('stop', { offset: '0%', 'stop-color': theme.area, 'stop-opacity': '.34' }));
+    areaGradient.appendChild(svgEl('stop', { offset: '65%', 'stop-color': theme.area, 'stop-opacity': '.08' }));
+    areaGradient.appendChild(svgEl('stop', { offset: '100%', 'stop-color': theme.area, 'stop-opacity': '0' }));
     defs.appendChild(areaGradient);
     const lineGradient = svgEl('linearGradient', { id: uid + '-line', x1: '0', y1: '0', x2: '1', y2: '0' });
-    lineGradient.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#75d9ff' }));
-    lineGradient.appendChild(svgEl('stop', { offset: '52%', 'stop-color': '#b49bff' }));
-    lineGradient.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#ff9b84' }));
+    lineGradient.appendChild(svgEl('stop', { offset: '0%', 'stop-color': theme.line1 }));
+    lineGradient.appendChild(svgEl('stop', { offset: '52%', 'stop-color': theme.line2 }));
+    lineGradient.appendChild(svgEl('stop', { offset: '100%', 'stop-color': theme.line3 }));
     defs.appendChild(lineGradient);
     svg.appendChild(defs);
 
@@ -148,7 +176,7 @@
       const y = yScale(kp);
       const line = svgEl('line', {
         x1: margin.left, y1: y, x2: margin.left + plotW, y2: y,
-        stroke: kp === 5 ? 'rgba(255,207,115,.45)' : 'rgba(255,255,255,.08)',
+        stroke: kp === 5 ? theme.threshold : theme.grid,
         'stroke-width': 1,
         'stroke-dasharray': kp === 5 ? '4 5' : ''
       });
@@ -156,7 +184,7 @@
       if (!compact) {
         const label = svgEl('text', {
           x: margin.left - 10, y: y + 4, 'text-anchor': 'end',
-          class: 'kp-chart__axis', fill: kp >= 5 ? 'rgba(255,220,180,.75)' : 'rgba(210,218,255,.5)'
+          class: 'kp-chart__axis', fill: kp >= 5 ? theme.axisStorm : theme.axis
         });
         label.textContent = kp;
         svg.appendChild(label);
@@ -170,11 +198,11 @@
         const x = xScale(time);
         svg.appendChild(svgEl('line', {
           x1: x, y1: margin.top, x2: x, y2: margin.top + plotH,
-          stroke: 'rgba(255,255,255,.045)', 'stroke-width': 1
+          stroke: theme.gridStrong, 'stroke-width': 1
         }));
         const label = svgEl('text', {
           x: Math.min(width - 42, Math.max(36, x)), y: height - 10,
-          'text-anchor': 'middle', class: 'kp-chart__axis', fill: 'rgba(205,214,250,.5)'
+          'text-anchor': 'middle', class: 'kp-chart__axis', fill: theme.axisX
         });
         label.textContent = formatTick(new Date(time), mode !== '7d');
         svg.appendChild(label);
@@ -218,10 +246,10 @@
       const nowX = xScale(Math.min(data.max, Math.max(data.min, now)));
       svg.appendChild(svgEl('line', {
         x1: nowX, y1: margin.top - 6, x2: nowX, y2: margin.top + plotH,
-        stroke: 'rgba(255,255,255,.45)', 'stroke-width': 1, 'stroke-dasharray': '3 4'
+        stroke: theme.now, 'stroke-width': 1, 'stroke-dasharray': '3 4'
       }));
       const nowLabel = svgEl('text', {
-        x: nowX + 6, y: margin.top - 11, class: 'kp-chart__now-label', fill: 'rgba(255,255,255,.7)'
+        x: nowX + 6, y: margin.top - 11, class: 'kp-chart__now-label', fill: theme.nowLabel
       });
       nowLabel.textContent = 'сейчас';
       svg.appendChild(nowLabel);
@@ -233,7 +261,7 @@
         cx: xScale(point.time.getTime()).toFixed(2),
         cy: yScale(point.kp).toFixed(2),
         r: compact ? 2.2 : 3.1,
-        fill: '#0b0e20',
+        fill: theme.dotCore,
         stroke: classColor(point.kp),
         'stroke-width': compact ? 1.2 : 1.7
       }));
@@ -316,6 +344,14 @@
   /* ---------- Спарклайн ---------- */
   function renderSparkline(container, model, options) {
     if (!container || !model) return;
+    if (!container._sparkThemeBound) {
+      container._sparkThemeBound = true;
+      window.addEventListener('themechange', () => {
+        if (container._sparkModel) renderSparkline(container, container._sparkModel, container._sparkOptions);
+      });
+    }
+    container._sparkModel = model;
+    container._sparkOptions = options;
     const opts = options || {};
     const width = Math.max(180, Math.round(container.clientWidth || 280));
     const height = opts.height || 64;
@@ -336,19 +372,20 @@
     const forecast = points.filter((point) => point.type === 'forecast');
     const forecastPoints = forecast.length && observed.length ? [observed[observed.length - 1], ...forecast] : forecast;
     const uid = 'spark-' + Math.random().toString(36).slice(2, 8);
+    const theme = chartTheme();
     const path = (list) => list.map((point, index) => (index === 0 ? 'M' : 'L') + x(point.time.getTime()).toFixed(1) + ' ' + y(point.kp).toFixed(1)).join(' ');
     let html = '<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" height="' + height + '" aria-hidden="true">';
-    html += '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8da2ff" stop-opacity=".35"/><stop offset="100%" stop-color="#8da2ff" stop-opacity="0"/></linearGradient></defs>';
+    html += '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + theme.area + '" stop-opacity=".35"/><stop offset="100%" stop-color="' + theme.area + '" stop-opacity="0"/></linearGradient></defs>';
     if (observed.length > 1) {
       const area = path(observed) + ' L' + x(observed[observed.length - 1].time.getTime()) + ' ' + (margin.top + plotH) + ' L' + x(observed[0].time.getTime()) + ' ' + (margin.top + plotH) + ' Z';
       html += '<path d="' + area + '" fill="url(#' + uid + ')"/>';
-      html += '<path d="' + path(observed) + '" fill="none" stroke="#9fb1ff" stroke-width="2" stroke-linecap="round"/>';
+      html += '<path d="' + path(observed) + '" fill="none" stroke="' + theme.sparkLine + '" stroke-width="2" stroke-linecap="round"/>';
     }
     if (forecastPoints.length > 1) {
-      html += '<path d="' + path(forecastPoints) + '" fill="none" stroke="#ffb37c" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="round" opacity=".9"/>';
+      html += '<path d="' + path(forecastPoints) + '" fill="none" stroke="' + theme.sparkForecast + '" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="round" opacity=".9"/>';
     }
     const currentX = x(now);
-    html += '<line x1="' + currentX + '" y1="' + margin.top + '" x2="' + currentX + '" y2="' + (margin.top + plotH) + '" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 3"/>';
+    html += '<line x1="' + currentX + '" y1="' + margin.top + '" x2="' + currentX + '" y2="' + (margin.top + plotH) + '" stroke="' + theme.nowSoft + '" stroke-dasharray="2 3"/>';
     points.slice(-30).forEach((point) => {
       if (point.type !== 'forecast') {
         html += '<circle cx="' + x(point.time.getTime()).toFixed(1) + '" cy="' + y(point.kp).toFixed(1) + '" r="1.7" fill="' + classColor(point.kp) + '"/>';
@@ -375,16 +412,17 @@
     const endX = cx + r;
     const arc = 'M ' + startX + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + endX + ' ' + cy;
     const label = info.label;
+    const gaugeTheme = chartTheme();
     container.innerHTML =
       '<div class="gauge" style="--gauge-color:' + info.color + ';--gauge-glow:' + info.glow + '">' +
         '<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" height="' + height + '" role="img" aria-label="Текущий Kp-индекс ' + kp.toFixed(1) + ', ' + escapeHtml(label) + '">' +
-          '<defs><linearGradient id="gaugeGrad-' + Math.random().toString(36).slice(2, 7) + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#75d9ff"/><stop offset="55%" stop-color="#b49bff"/><stop offset="100%" stop-color="' + info.color + '"/></linearGradient></defs>' +
-          '<path d="' + arc + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="' + (compact ? 9 : 12) + '" stroke-linecap="round"/>' +
+          '<defs><linearGradient id="gaugeGrad-' + Math.random().toString(36).slice(2, 7) + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + gaugeTheme.line1 + '"/><stop offset="55%" stop-color="' + gaugeTheme.line2 + '"/><stop offset="100%" stop-color="' + info.color + '"/></linearGradient></defs>' +
+          '<path d="' + arc + '" fill="none" stroke="' + themeToken('--gauge-track', 'rgba(255,255,255,.08)') + '" stroke-width="' + (compact ? 9 : 12) + '" stroke-linecap="round"/>' +
           '<path class="gauge__value" d="' + arc + '" fill="none" stroke="' + info.color + '" stroke-width="' + (compact ? 9 : 12) + '" stroke-linecap="round" pathLength="100" stroke-dasharray="' + pct + ' 100" style="filter:drop-shadow(0 0 9px ' + info.glow + ')"/>' +
-          '<text x="' + cx + '" y="' + (cy - (compact ? 16 : 22)) + '" text-anchor="middle" class="gauge__number" fill="#f4f6ff">' + kp.toFixed(1) + '</text>' +
-          '<text x="' + cx + '" y="' + (cy - (compact ? 3 : 5)) + '" text-anchor="middle" class="gauge__caption" fill="rgba(220,226,255,.62)">Kp-индекс</text>' +
-          '<text x="' + startX + '" y="' + (cy + (compact ? 18 : 22)) + '" text-anchor="middle" class="gauge__edge" fill="rgba(220,226,255,.4)">0</text>' +
-          '<text x="' + endX + '" y="' + (cy + (compact ? 18 : 22)) + '" text-anchor="middle" class="gauge__edge" fill="rgba(220,226,255,.4)">9</text>' +
+          '<text x="' + cx + '" y="' + (cy - (compact ? 16 : 22)) + '" text-anchor="middle" class="gauge__number" fill="' + themeToken('--gauge-number', '#f4f6ff') + '">' + kp.toFixed(1) + '</text>' +
+          '<text x="' + cx + '" y="' + (cy - (compact ? 3 : 5)) + '" text-anchor="middle" class="gauge__caption" fill="' + themeToken('--gauge-caption', 'rgba(220,226,255,.62)') + '">Kp-индекс</text>' +
+          '<text x="' + startX + '" y="' + (cy + (compact ? 18 : 22)) + '" text-anchor="middle" class="gauge__edge" fill="' + themeToken('--gauge-edge', 'rgba(220,226,255,.4)') + '">0</text>' +
+          '<text x="' + endX + '" y="' + (cy + (compact ? 18 : 22)) + '" text-anchor="middle" class="gauge__edge" fill="' + themeToken('--gauge-edge', 'rgba(220,226,255,.4)') + '">9</text>' +
         '</svg>' +
         '<div class="gauge__status"><span class="status-dot" style="--dot-color:' + info.color + '"></span>' + escapeHtml(label) + '</div>' +
       '</div>';

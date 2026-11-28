@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Seed theme</title>
+</head>
+<body>
+  <p>Seeding theme…</p>
+  <script>
+    /* Локальный тестовый помощник: сохраняет тему и переходит на нужную страницу.
+       Нужен потому, что headless-скриншот не умеет выполнять произвольный JS. */
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var theme = params.get('theme') === 'light' ? 'light' : 'dark';
+      var to = params.get('to') || 'index.html';
+      try { localStorage.setItem('lunaria.theme', theme); } catch (error) {}
+      location.replace('/' + to);
+    })();
+  </script>
+</body>
+</html>
