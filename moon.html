@@ -124,17 +124,28 @@
               </div>
             </div>
 
-            <div class="calendar-weekdays" aria-hidden="true">
-              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            <div class="calendar-legend calendar-legend--top">
+              <span class="calendar-legend__title">Обозначения</span>
+              <span><i class="phase-swatch phase-swatch--new"></i> новолуние</span>
+              <span><i class="phase-swatch phase-swatch--full"></i> полнолуние</span>
+              <span><i class="phase-swatch phase-swatch--waxing"></i> растущая Луна</span>
+              <span><i class="phase-swatch phase-swatch--waning"></i> убывающая Луна</span>
+              <span class="calendar-legend__geo"><i class="legend-kp legend-kp--calm"></i> спокойный фон</span>
+              <span><i class="legend-kp legend-kp--active"></i> возмущённый</span>
+              <span><i class="legend-kp legend-kp--storm"></i> буря (Kp ≥ 5)</span>
+              <span class="calendar-legend__holiday"><i class="legend-holiday"></i> выходной и праздник</span>
             </div>
-            <div class="calendar-grid" data-calendar-grid role="grid" aria-label="Календарь лунных фаз на месяц"></div>
 
-            <div class="calendar-legend">
-              <span><i class="legend-storm"></i> магнитная буря (Kp ≥ 5)</span>
+            <div class="calendar-table" data-calendar-grid role="grid" aria-label="Календарь лунных фаз на месяц"></div>
+            <p class="calendar-scroll-hint">Таблица прокручивается по горизонтали — смахните, чтобы увидеть все дни недели.</p>
+
+            <div class="calendar-legend calendar-legend--bottom">
+              <span><span data-icon="info" style="width:12px;height:12px"></span> красные числа — выходные и праздники</span>
+              <span>показатели дня — на 12:00 местного времени</span>
+              <span><i class="legend-kp legend-kp--storm"></i> геомагнитный фон — по Kp-индексу NOAA</span>
               <span><i class="legend-today"></i> сегодня</span>
               <span><i class="legend-selected"></i> выбранный день</span>
-              <span><span data-icon="info" style="width:12px;height:12px"></span> лунный день — по 30-частной долготной системе</span>
-              <span>показатели дня — на 12:00 местного времени</span>
+              <span class="calendar-legend__source">нерабочие дни: <span data-holiday-status>производственный календарь</span></span>
             </div>
           </div>
 
@@ -307,10 +318,11 @@
         </div>
         <div class="footer__col footer__sources">
           <h3>Открытые данные</h3>
-          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus.</p>
+          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus. Нерабочие дни — производственный календарь isdayoff.ru.</p>
           <div class="footer__source-links">
             <a href="https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a>
             <a href="https://kp.gfz.de/" target="_blank" rel="noopener noreferrer">GFZ Kp ↗</a>
+            <a href="https://isdayoff.ru/" target="_blank" rel="noopener noreferrer">isdayoff.ru ↗</a>
           </div>
         </div>
       </div>
@@ -323,6 +335,7 @@
 
   <script src="assets/js/moon.js"></script>
   <script src="assets/js/storms-data.js"></script>
+  <script src="assets/js/holidays.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/storm-ui.js"></script>
   <script src="assets/js/calendar.js"></script>

@@ -86,6 +86,15 @@
   --spark-forecast: #ffb37c;
   --moon-limb: #141731;
 
+  /* Таблица лунного календаря (по макету печатного календаря). */
+  --cal-dow-bg: #fbe771;
+  --cal-dow-fg: #000000;
+  --cal-day-bg: #c4c696;
+  --cal-day-fg: #000000;
+  --cal-day-off: #c00000;
+  --cal-day-outside-opacity: 0.38;
+  --cal-day-weekend-bg: #cfd09f;
+
   --gradient-1: #d9e6ff;
   --gradient-2: #9fbaff;
   --gradient-3: #c7a7ff;
@@ -205,6 +214,15 @@
   --spark-line: #4a57d8;
   --spark-forecast: #d1743a;
   --moon-limb: #ccd3ea;
+
+  /* Таблица лунного календаря: светлая тема использует тёплый песочный фон. */
+  --cal-dow-bg: #fbe771;
+  --cal-dow-fg: #000000;
+  --cal-day-bg: #f0d1b2;
+  --cal-day-fg: #000000;
+  --cal-day-off: #c00000;
+  --cal-day-outside-opacity: 0.34;
+  --cal-day-weekend-bg: #f5ddc4;
 
   --gradient-1: #3b4a94;
   --gradient-2: #4a57d8;
@@ -2137,9 +2155,20 @@ ol {
 
 .calendar-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 22px;
   align-items: start;
+}
+
+/* Колонка с таблицей должна уметь сжиматься, иначе таблица
+   растягивает грид-элемент и появляется горизонтальный скролл. */
+.calendar-layout > * {
+  min-width: 0;
+}
+
+/* Таблице месяца нужно больше места, чем стандартный контейнер. */
+#calendar > .container {
+  width: min(100% - 48px, 1460px);
 }
 
 .calendar-panel {
@@ -2203,97 +2232,178 @@ ol {
   height: 18px;
 }
 
-.calendar-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.calendar-weekdays span {
-  padding: 6px;
+/* Подсказка о горизонтальной прокрутке: нужна только на узких экранах. */
+.calendar-scroll-hint {
+  display: none;
+  margin-top: 8px;
   color: var(--muted-2);
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-weight: 700;
   text-align: center;
+}
+
+@media (max-width: 1120px) {
+  .calendar-scroll-hint {
+    display: block;
+  }
+}
+
+/* ---------- Таблица месяца (по макету печатного календаря) ---------- */
+.calendar-table {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.cal-row {
+  display: grid;
+  grid-template-columns: 58px repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  align-items: stretch;
+  min-width: 640px;
+}
+
+.cal-row--days {
+  margin-top: 2px;
+}
+
+.cal-row--note {
+  margin-bottom: 10px;
+}
+
+.cal-weeknum {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgb(var(--tint) / 0.05);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cal-weeknum--head,
+.cal-weeknum--note {
+  background: transparent;
+}
+
+.cal-weeknum--head {
+  color: var(--muted-2);
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.calendar-weekdays span:nth-child(6),
-.calendar-weekdays span:nth-child(7) {
-  color: var(--violet);
+/* Заголовки дней недели: Arial 18 Bold, чёрный текст на жёлтом фоне. */
+.cal-dow {
+  display: grid;
+  place-items: center;
+  padding: 10px 4px;
+  border-radius: 6px;
+  background: var(--cal-dow-bg);
+  color: var(--cal-dow-fg);
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: center;
 }
 
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+.cal-dow--weekend {
+  color: var(--cal-dow-fg);
+}
+
+.cal-dow__full {
+  display: none;
 }
 
 .cal-day {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-height: 94px;
-  padding: 9px 10px;
+  gap: 6px;
+  min-height: 104px;
+  padding: 10px 11px 9px;
   border: 1px solid transparent;
-  border-radius: 14px;
-  background: rgb(var(--tint) / 0.022);
-  color: var(--text-soft);
+  border-radius: 6px;
+  background: var(--cal-day-bg);
+  color: var(--cal-day-fg);
   text-align: left;
-  transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+  transition: border-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
 }
 
 .cal-day:hover {
-  background: rgb(var(--tint) / 0.06);
-  border-color: var(--border);
+  border-color: var(--border-strong);
   transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(30, 30, 90, 0.22);
 }
 
 .cal-day.is-outside {
-  opacity: 0.32;
+  opacity: var(--cal-day-outside-opacity);
 }
 
 .cal-day.is-outside:hover {
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
+/* Сегодняшний день обведён, чтобы читаться на сплошном фоне ячейки. */
 .cal-day.is-today {
-  border-color: rgba(255, 213, 138, 0.4);
-  background: rgba(255, 213, 138, 0.045);
-}
-
-.cal-day.is-selected {
-  border-color: rgba(159, 173, 255, 0.62);
-  background: linear-gradient(160deg, rgba(143, 157, 255, 0.2), rgba(177, 133, 255, 0.09));
-  box-shadow: 0 10px 24px rgba(30, 30, 90, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.cal-day__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.cal-day__num {
-  font-family: var(--font-display);
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--gold);
 }
 
 .cal-day.is-today .cal-day__num {
-  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.cal-day.is-selected {
+  border-color: var(--indigo);
+  box-shadow: 0 10px 24px rgba(30, 30, 90, 0.28), inset 0 0 0 2px var(--indigo);
+}
+
+.cal-day__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Числа дня: Arial 26 Bold; красные для выходных и праздников. */
+.cal-day__num {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--cal-day-fg);
+}
+
+/* Красный цвет для нерабочих дней — выходных, праздников и переносов. */
+.cal-day.is-off .cal-day__num {
+  color: var(--cal-day-off);
+}
+
+.cal-day__marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding-top: 3px;
 }
 
 .cal-day__moon {
-  width: 24px;
-  height: 24px;
-  margin-top: 4px;
-  opacity: 0.92;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
 }
 
 .cal-day__moon .moon-svg {
@@ -2301,29 +2411,15 @@ ol {
   height: auto;
 }
 
-.cal-day__bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 4px;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 5px;
-}
-
-.cal-day__ld {
-  color: var(--muted-2);
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-
 .cal-day__zodiac {
-  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Arial Unicode MS", var(--font-body);
-  color: var(--zodiac-color);
-  font-size: 0.74rem;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Arial Unicode MS", Arial, sans-serif;
+  color: #4a4a3a;
+  font-size: 18px;
   line-height: 1;
+}
+
+:root[data-theme="light"] .cal-day__zodiac {
+  color: #5a4a30;
 }
 
 .zodiac-glyph {
@@ -2331,20 +2427,105 @@ ol {
   font-weight: 400;
 }
 
-.cal-day__storm {
-  position: absolute;
-  top: 7px;
-  left: 7px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--danger);
-  box-shadow: 0 0 7px var(--danger);
+/* Геомагнитный фон в ячейке дня */
+.cal-day__kp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #3a3a2c;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.cal-day__storm--mid {
-  background: #ffb36b;
-  box-shadow: 0 0 7px #ffb36b;
+:root[data-theme="dark"] .cal-day__kp {
+  background: rgba(20, 22, 12, 0.34);
+  color: #f0f0e2;
+}
+
+.cal-day__kp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--kp-color, var(--muted-2));
+  box-shadow: 0 0 6px var(--kp-color, transparent);
+  flex: 0 0 auto;
+}
+
+.cal-day__kp--active {
+  font-weight: 800;
+}
+
+.cal-day__kp--storm {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kp-color) 55%, transparent);
+  color: color-mix(in srgb, var(--kp-color) 78%, #2a1a1a);
+}
+
+:root[data-theme="dark"] .cal-day__kp--storm {
+  background: rgba(20, 16, 10, 0.5);
+  color: #ffd9d9;
+}
+
+/* Строка-подпись под неделей */
+.cal-note {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgb(var(--tint) / 0.032);
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.cal-note__phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-soft);
+}
+
+.cal-note__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--indigo);
+  box-shadow: 0 0 8px var(--indigo);
+  flex: 0 0 auto;
+}
+
+.cal-note__geo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-note__geo .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.cal-note__geo--calm {
+  color: var(--green);
+}
+
+.cal-note__geo--active {
+  color: var(--indigo);
+}
+
+.cal-note__geo--storm {
+  color: var(--danger);
 }
 
 .calendar-legend {
@@ -2359,10 +2540,31 @@ ol {
   font-weight: 700;
 }
 
+.calendar-legend--top {
+  margin-top: 0;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-top: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgb(var(--tint) / 0.03);
+}
+
+.calendar-legend--bottom {
+  margin-top: 14px;
+}
+
 .calendar-legend span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.calendar-legend__title {
+  color: var(--text-soft);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .calendar-legend i {
@@ -2372,9 +2574,70 @@ ol {
   border-radius: 50%;
 }
 
-.calendar-legend .legend-storm {
+/* Образцы фаз и Kp в легенде */
+.phase-swatch {
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--border-strong);
+}
+
+.phase-swatch--new {
+  background: var(--danger);
+  border-color: transparent;
+}
+
+.phase-swatch--full {
+  background: transparent;
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--bg);
+}
+
+.phase-swatch--waxing {
+  background: linear-gradient(90deg, var(--bg) 50%, #d8c9a4 50%);
+  border-color: transparent;
+}
+
+.phase-swatch--waning {
+  background: linear-gradient(90deg, #d8c9a4 50%, var(--bg) 50%);
+  border-color: transparent;
+}
+
+.legend-kp {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+}
+
+.legend-kp--calm {
+  background: var(--green);
+}
+
+.legend-kp--active {
+  background: var(--indigo);
+}
+
+.legend-kp--storm {
   background: var(--danger);
   box-shadow: 0 0 8px var(--danger);
+}
+
+/* Образец нерабочего дня: красное число на фоне ячейки. */
+.legend-holiday {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 3px !important;
+  background: var(--cal-day-bg);
+  border: 1px solid var(--border-strong);
+  position: relative;
+}
+
+.legend-holiday::after {
+  content: "";
+  position: absolute;
+  inset: 3px 4px;
+  border-radius: 1px;
+  background: var(--cal-day-off);
 }
 
 .calendar-legend .legend-today {
@@ -4350,13 +4613,24 @@ ol {
 }
 
 /* ---------- Адаптив ---------- */
+/* Шапка шире контейнера на средних экранах: прячем второстепенные
+   элементы, чтобы не появлялся горизонтальный скролл. */
+@media (max-width: 1320px) {
+  .header__cta {
+    display: none;
+  }
+  .theme-toggle__text {
+    display: none;
+  }
+  .theme-toggle {
+    padding: 0 4px;
+  }
+}
+
 @media (max-width: 1120px) {
   .nav a {
     padding: 9px 10px;
     font-size: 0.76rem;
-  }
-  .header__cta {
-    display: none;
   }
   .hero__grid {
     min-height: 540px;
@@ -4714,36 +4988,49 @@ ol {
   .calendar-panel {
     padding: 16px;
   }
-  .calendar-weekdays {
+  .cal-row {
+    grid-template-columns: 40px repeat(7, minmax(0, 1fr));
     gap: 2px;
   }
-  .calendar-grid {
-    gap: 3px;
+  .cal-weeknum {
+    font-size: 0.66rem;
+    border-radius: 8px;
+  }
+  .cal-weeknum--head {
+    font-size: 0.48rem;
+    letter-spacing: 0.04em;
+  }
+  .cal-dow {
+    padding: 8px 2px;
+    font-size: 14px;
+    border-radius: 5px;
   }
   .cal-day {
-    min-height: 68px;
-    padding: 6px;
-    border-radius: 9px;
+    min-height: 84px;
+    padding: 7px 7px 6px;
+    gap: 4px;
+    border-radius: 5px;
   }
   .cal-day__num {
-    font-size: 0.7rem;
+    font-size: 22px;
   }
   .cal-day__moon {
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
-  }
-  .cal-day__ld {
-    font-size: 0.5rem;
+    width: 20px;
+    height: 20px;
   }
   .cal-day__zodiac {
-    display: none;
+    font-size: 15px;
   }
-  .cal-day__storm {
-    top: 4px;
-    left: 4px;
-    width: 3px;
-    height: 3px;
+  .cal-day__kp {
+    padding: 2px 5px;
+    font-size: 0.48rem;
+  }
+  .cal-note {
+    padding: 6px 10px;
+    font-size: 0.58rem;
+  }
+  .calendar-legend--top {
+    padding: 10px 12px;
   }
   .calendar-title h2 {
     font-size: 1.2rem;
@@ -4944,19 +5231,34 @@ ol {
     display: none;
   }
   .cal-day {
-    min-height: 56px;
+    min-height: 72px;
     padding: 5px;
+    gap: 3px;
+  }
+  .cal-day__num {
+    font-size: 20px;
   }
   .cal-day__moon {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
   }
-  .cal-day__ld {
-    font-size: 0.46rem;
+  .cal-day__zodiac {
+    font-size: 13px;
   }
-  .calendar-weekdays span {
-    font-size: 0.52rem;
-    letter-spacing: 0.04em;
+  .cal-day__kp {
+    padding: 2px 4px;
+    font-size: 0.42rem;
+  }
+  .cal-day__kp-dot {
+    width: 4px;
+    height: 4px;
+  }
+  .cal-note {
+    font-size: 0.54rem;
+    padding: 5px 8px;
+  }
+  .cal-dow__short {
+    display: inline;
   }
   .storm-stats {
     grid-template-columns: 1fr;

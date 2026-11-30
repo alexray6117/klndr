@@ -296,6 +296,27 @@
     return signs[Math.floor(norm360(longitude) / 30)];
   }
 
+  /* «Луна в Деве» — форма для подписи. */
+  function zodiacIn(sign) {
+    return ZODIAC_PREPOSITIONAL[sign.name] || sign.name;
+  }
+
+  /* Предложный падеж для формулировки «Луна в …». */
+  const ZODIAC_PREPOSITIONAL = {
+    'Овен': 'Овне',
+    'Телец': 'Тельце',
+    'Близнецы': 'Близнецах',
+    'Рак': 'Раке',
+    'Лев': 'Льве',
+    'Дева': 'Деве',
+    'Весы': 'Весах',
+    'Скорпион': 'Скорпионе',
+    'Стрелец': 'Стрельце',
+    'Козерог': 'Козероге',
+    'Водолей': 'Водолее',
+    'Рыбы': 'Рыбах'
+  };
+
   const TITHI_NAMES = [
     'Пратипада', 'Двития', 'Трития', 'Чатуртхи', 'Панчами',
     'Шаштхи', 'Саптами', 'Аштами', 'Навами', 'Дашами',
@@ -418,6 +439,19 @@
     };
   }
 
+  /* Номер недели по ISO 8601: неделя начинается с понедельника,
+     первая неделя года содержит 4 января. */
+  function isoWeek(date) {
+    const day = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const weekday = day.getUTCDay() || 7; // воскресенье = 7
+    day.setUTCDate(day.getUTCDate() + 4 - weekday);
+    const yearStart = new Date(Date.UTC(day.getUTCFullYear(), 0, 1));
+    return Math.ceil(((day - yearStart) / MS_DAY + 1) / 7);
+  }
+
+  /* Границы фазы для подсветки: новолуние, полнолуние и четверти. */
+  const KEY_PHASES = ['new', 'first-quarter', 'full', 'last-quarter'];
+
   function monthData(year, month, referenceDate) {
     const first = new Date(year, month - 1, 1, 12, 0, 0, 0);
     const last = new Date(year, month, 0, 12, 0, 0, 0);
@@ -426,15 +460,29 @@
     const events = phaseEvents(scanStart, scanEnd);
     const eventsInMonth = events.filter((e) => e.date >= new Date(year, month - 1, 1) && e.date < new Date(year, month, 1));
 
-    let startOffset = (first.getDay() + 6) % 7; // Понедельник — первый день
+    const startOffset = (first.getDay() + 6) % 7; // Понедельник — первый день
     const gridStart = new Date(year, month - 1, 1 - startOffset, 12, 0, 0, 0);
+    const daysInMonth = last.getDate();
+    // Печатаем ровно столько недель, сколько нужно месяцу (4–6).
+    const weekCount = Math.ceil((startOffset + daysInMonth) / 7);
+
     const days = [];
-    for (let i = 0; i < 42; i++) {
-      const date = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i, 12, 0, 0, 0);
-      const info = dayInfo(date, events);
-      info.inMonth = date.getMonth() === month - 1;
-      info.isToday = referenceDate ? sameDay(date, referenceDate) : false;
-      days.push(info);
+    const weeks = [];
+    for (let w = 0; w < weekCount; w++) {
+      const weekDays = [];
+      for (let d = 0; d < 7; d++) {
+        const offset = w * 7 + d;
+        const date = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + offset, 12, 0, 0, 0);
+        const info = dayInfo(date, events);
+        info.inMonth = date.getMonth() === month - 1;
+        info.isToday = referenceDate ? sameDay(date, referenceDate) : false;
+        info.isKeyPhase = KEY_PHASES.indexOf(info.phaseKey) !== -1;
+        info.isNewMoon = info.phaseKey === 'new';
+        info.isFullMoon = info.phaseKey === 'full';
+        days.push(info);
+        weekDays.push(info);
+      }
+      weeks.push({ index: w + 1, number: isoWeek(weekDays[0].date), days: weekDays });
     }
 
     return {
@@ -443,6 +491,10 @@
       first,
       last,
       days,
+      weeks,
+      weekCount,
+      startOffset,
+      daysInMonth,
       events,
       eventsInMonth,
       monthName: new Intl.DateTimeFormat('ru-RU', { month: 'long' }).format(first),
@@ -547,6 +599,7 @@
     phaseName,
     illumination,
     zodiacSign,
+    zodiacIn,
     zodiacForDate,
     tithi,
     dayInfo,

@@ -7,13 +7,15 @@
 
   const M = window.MoonCalc;
   const S = window.StormData;
+  const H = window.Holidays;
   const state = {
     viewYear: 0,
     viewMonth: 0,
     selected: new Date(),
     monthCache: new Map(),
     stormModel: null,
-    stormMap: new Map()
+    stormMap: new Map(),
+    holidaysReady: false
   };
 
   const WEEKDAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
@@ -31,6 +33,14 @@
 
   function localKey(date) {
     return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function parseDateParam() {
@@ -70,6 +80,53 @@
     return state.stormMap.get(localKey(date)) || null;
   }
 
+  /* Ячейка геомагнитного фона. Вне окна данных NOAA бейдж не рисуем,
+     чтобы не выдумывать значения и не засорять таблицу. */
+  function kpCell(day) {
+    const storm = stormForDate(day.date);
+    if (!storm) return '';
+    const cls = S.classFor(storm.kp);
+    const level = cls.level >= 1 ? 'storm' : (storm.kp >= 3 ? 'active' : 'calm');
+    return '<span class="cal-day__kp cal-day__kp--' + level + '" style="--kp-color:' + cls.color + '" ' +
+      'title="' + escapeHtml(cls.label) + ', Kp ' + storm.kp.toFixed(1) + '">' +
+      '<i class="cal-day__kp-dot"></i>Kp ' + storm.kp.toFixed(1) +
+    '</span>';
+  }
+
+  /* Итог недели: преобладающая фаза и геомагнитный фон за 7 дней. */
+  function weekSummary(week) {
+    const inMonth = week.days.filter((day) => day.inMonth);
+    const pool = inMonth.length ? inMonth : week.days;
+
+    const counts = {};
+    pool.forEach((day) => { counts[day.phaseKey] = (counts[day.phaseKey] || 0) + 1; });
+    const dominant = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    const meta = M.PHASE_META[dominant];
+
+    // pool содержит объекты дня, а stormForDate ждёт Date.
+    const readings = pool.map((day) => stormForDate(day.date)).filter(Boolean);
+    let stormText = 'нет данных';
+    let stormLevel = 'none';
+    if (readings.length) {
+      const peak = readings.reduce((best, item) => (item.kp > best.kp ? item : best), readings[0]);
+      const cls = S.classFor(peak.kp);
+      stormText = cls.label.toLowerCase() + ', Kp до ' + peak.kp.toFixed(1);
+      stormLevel = cls.level >= 1 ? 'storm' : (peak.kp >= 3 ? 'active' : 'calm');
+    }
+
+    const keyEvent = M.PHASES
+      .map((phase) => ({ phase, event: pool.find((day) => day.isKeyPhase && day.phaseKey === phase.key) }))
+      .find((item) => item.event);
+
+    return {
+      phase: meta ? meta.name : '—',
+      energy: meta ? meta.energy : '',
+      stormText,
+      stormLevel,
+      keyEvent: keyEvent ? { name: keyEvent.phase.name, date: keyEvent.event.date } : null
+    };
+  }
+
   function renderCalendar() {
     const month = getMonth(state.viewYear, state.viewMonth);
     const title = document.querySelector('[data-month-title]');
@@ -82,27 +139,76 @@
     const grid = document.querySelector('[data-calendar-grid]');
     if (!grid) return;
 
-    grid.innerHTML = month.days.map((day) => {
-      const key = localKey(day.date);
-      const storm = stormForDate(day.date);
-      const classes = ['cal-day'];
-      if (!day.inMonth) classes.push('is-outside');
-      if (M.sameDay(day.date, today)) classes.push('is-today');
-      if (key === selectedKey) classes.push('is-selected');
-      const label = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(day.date);
-      const stormDot = storm && storm.kp >= 5
-        ? '<i class="cal-day__storm' + (storm.kp < 7 ? ' cal-day__storm--mid' : '') + '" title="Kp ' + storm.kp.toFixed(1) + '"></i>'
-        : '';
-      return '<button type="button" role="gridcell" class="' + classes.join(' ') + '" data-date="' + key + '" aria-selected="' + (key === selectedKey) + '" aria-label="' + label + ', ' + day.phaseName + ', ' + day.lunarDay + '-й лунный день">' +
-        stormDot +
-        '<span class="cal-day__top"><span class="cal-day__num">' + day.date.getDate() + '</span></span>' +
-        '<span class="cal-day__moon">' + M.miniMoonSVG(day.angle, 24) + '</span>' +
-        '<span class="cal-day__bottom">' +
-          '<span class="cal-day__ld">' + day.lunarDay + ' л.д.</span>' +
-          '<span class="cal-day__zodiac" title="' + day.zodiac.name + '"><span class="zodiac-glyph">' + day.zodiac.symbol + '</span></span>' +
-        '</span>' +
-      '</button>';
-    }).join('');
+    const dowNames = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+    const dowShort = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+    let html = '<div class="cal-row cal-row--head" role="row">' +
+      '<div class="cal-weeknum cal-weeknum--head" role="columnheader">Неделя</div>';
+    dowShort.forEach((name, index) => {
+      html += '<div class="cal-dow' + (index >= 5 ? ' cal-dow--weekend' : '') + '" role="columnheader">' +
+        '<span class="cal-dow__short">' + name + '</span>' +
+        '<span class="cal-dow__full">' + dowNames[index] + '</span>' +
+      '</div>';
+    });
+    html += '</div>';
+
+    month.weeks.forEach((week) => {
+      html += '<div class="cal-row cal-row--days" role="row">';
+      html += '<div class="cal-weeknum" role="rowheader" title="Неделя ' + week.number + ' по ISO 8601">' +
+        '<span>' + week.number + '</span></div>';
+
+      week.days.forEach((day) => {
+        const key = localKey(day.date);
+        const classes = ['cal-day'];
+        if (!day.inMonth) classes.push('is-outside');
+        if (M.sameDay(day.date, today)) classes.push('is-today');
+        if (key === selectedKey) classes.push('is-selected');
+        if (day.isKeyPhase) classes.push('is-key-phase');
+        if (day.isNewMoon) classes.push('is-new-moon');
+        if (day.isFullMoon) classes.push('is-full-moon');
+
+        const off = H ? H.isOff(day.date) : (day.date.getDay() === 0 || day.date.getDay() === 6);
+        if (off) classes.push('is-off');
+        if (H && H.isHoliday(day.date)) classes.push('is-holiday');
+
+        const storm = stormForDate(day.date);
+        const stormLabel = storm ? S.classFor(storm.kp).label + ', Kp ' + storm.kp.toFixed(1) : 'нет данных Kp';
+        const holidayNote = off ? (H && H.reason(day.date) ? H.reason(day.date) + ', ' : 'нерабочий день, ') : '';
+        const label = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(day.date) +
+          ', ' + holidayNote + day.phaseName + ', Луна в ' + M.zodiacIn(day.zodiac) + ', ' + stormLabel;
+
+        html += '<button type="button" role="gridcell" class="' + classes.join(' ') + '" ' +
+          'data-date="' + key + '" aria-selected="' + (key === selectedKey) + '" aria-label="' + escapeHtml(label) + '">' +
+          '<span class="cal-day__head">' +
+            '<span class="cal-day__num">' + day.date.getDate() + '</span>' +
+            '<span class="cal-day__marks">' +
+              '<span class="cal-day__moon">' + M.miniMoonSVG(day.angle, 30) + '</span>' +
+              '<span class="cal-day__zodiac" title="Луна в знаке ' + escapeHtml(day.zodiac.name) + '">' +
+                '<span class="zodiac-glyph">' + day.zodiac.symbol + '</span>' +
+              '</span>' +
+            '</span>' +
+          '</span>' +
+          kpCell(day) +
+        '</button>';
+      });
+      html += '</div>';
+
+      // Строка-подпись под неделей: тема фазы и геомагнитный фон (как в макете).
+      const summary = weekSummary(week);
+      html += '<div class="cal-row cal-row--note">' +
+        '<div class="cal-weeknum cal-weeknum--note" aria-hidden="true"></div>' +
+        '<div class="cal-note">' +
+          '<span class="cal-note__phase"><i class="cal-note__dot"></i>' + escapeHtml(summary.phase) +
+            (summary.energy ? ' · ' + escapeHtml(summary.energy) : '') + '</span>' +
+          '<span class="cal-note__geo cal-note__geo--' + summary.stormLevel + '">' +
+            '<span data-icon="pulse"></span>Геомагнитный фон: ' + escapeHtml(summary.stormText) +
+          '</span>' +
+        '</div>' +
+      '</div>';
+    });
+
+    grid.innerHTML = html;
+    if (window.Site && window.Site.hydrateIcons) window.Site.hydrateIcons(grid);
   }
 
   function zodiacNote(sign) {
@@ -245,6 +351,8 @@
     state.selected = new Date(target.getFullYear(), target.getMonth(), day, 12);
     renderAll();
     updateUrl();
+    // Для нового года может понадобиться отдельная загрузка календаря.
+    if (H) loadHolidays([state.viewYear]);
   }
 
   function initCurrentSummary() {
@@ -309,6 +417,32 @@
     };
     S.load().then(applyStorms).catch(() => {});
     window.addEventListener('stormdata:refresh', (event) => applyStorms(event.detail));
+
+    // Производственный календарь подгружается отдельно: до ответа работают
+    // выходные по дню недели, после — праздники и переносы.
+    if (H) {
+      const years = [state.viewYear];
+      if (state.selected.getFullYear() !== state.viewYear) years.push(state.selected.getFullYear());
+      loadHolidays(years);
+    }
+  }
+
+  /* Загружает производственный календарь и перерисовывает таблицу. */
+  function loadHolidays(years) {
+    const unique = Array.from(new Set(years));
+    Promise.all(unique.map((year) => H.ensure(year)))
+      .then(() => {
+        state.holidaysReady = true;
+        renderCalendar();
+        renderDayPanel();
+        updateHolidayStatus();
+      })
+      .catch(() => {});
+  }
+
+  function updateHolidayStatus() {
+    const node = document.querySelector('[data-holiday-status]');
+    if (node && H) node.textContent = H.statusLabel();
   }
 
   document.addEventListener('DOMContentLoaded', init);
