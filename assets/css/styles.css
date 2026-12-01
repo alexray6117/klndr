@@ -2378,7 +2378,7 @@ ol {
 /* Числа дня: Arial 26 Bold; красные для выходных и праздников. */
 .cal-day__num {
   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 42px;  /*   ray 2026.11.30*/
+  font-size: 46px;  /*   ray 2026.11.30*/
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: 0;
@@ -2405,8 +2405,8 @@ ol {
 .cal-day__moon {
   display: grid;
   place-items: center;
-  width: 39px;
-  height: 39px;
+  width: 29px;  /*ray 39 - 29*/
+  height: 29px;
   flex: 0 0 auto;
 }
 
