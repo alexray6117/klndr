@@ -466,6 +466,16 @@
     // Печатаем ровно столько недель, сколько нужно месяцу (4–6).
     const weekCount = Math.ceil((startOffset + daysInMonth) / 7);
 
+    /* Дни, в которые попадает точный момент фазы. Полоса ±7,5° вокруг 0°/180°
+       захватывает по два суток, поэтому подпись «Новолуние» ставим только
+       на тот день, где событие действительно произошло. */
+    const exactNewMoon = new Set();
+    const exactFullMoon = new Set();
+    events.forEach((event) => {
+      if (event.key === 'new') exactNewMoon.add(dateStamp(event.date));
+      if (event.key === 'full') exactFullMoon.add(dateStamp(event.date));
+    });
+
     const days = [];
     const weeks = [];
     for (let w = 0; w < weekCount; w++) {
@@ -479,6 +489,10 @@
         info.isKeyPhase = KEY_PHASES.indexOf(info.phaseKey) !== -1;
         info.isNewMoon = info.phaseKey === 'new';
         info.isFullMoon = info.phaseKey === 'full';
+        // Точные дни новолуния и полнолуния — для подписи в таблице.
+        const stamp = dateStamp(date);
+        info.isNewMoonDay = exactNewMoon.has(stamp);
+        info.isFullMoonDay = exactFullMoon.has(stamp);
         days.push(info);
         weekDays.push(info);
       }
@@ -504,6 +518,13 @@
 
   function sameDay(a, b) {
     return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  /* Ключ «год-месяц-день» в местном времени. */
+  function dateStamp(date) {
+    return date.getFullYear() + '-' +
+      String(date.getMonth() + 1).padStart(2, '0') + '-' +
+      String(date.getDate()).padStart(2, '0');
   }
 
   function capitalize(value) {
@@ -585,6 +606,59 @@
     return moonSVG(angle, size, { craters: false, glow: false, className: 'moon-svg--mini' });
   }
 
+  /* ---------- Диск фазы для таблицы месяца ----------
+   * Требования макета: чёрный контур, тёмно-серая неосвещённая часть
+   * и жёлтая освещённая. Новолуние — полностью тёмный диск,
+   * полнолуние — полностью жёлтый.
+   * options.exactNew / options.exactFull позволяют показать полный диск
+   * только в сутки точной фазы, а в соседние дни — реальную долю.
+   */
+  const PHASE_LIT = '#f5f200';   // RGB(245, 242, 0)
+  const PHASE_DARK = '#5a5a5a';  // RGB(90, 90, 90)
+  const PHASE_RING = '#000000';
+
+  function phaseDiskSVG(angle, size, options) {
+    const opts = options || {};
+    const radius = 44;
+    const uid = 'phase-' + (++moonUid);
+    const clipId = uid + '-clip';
+    const lit = illumination(angle);
+    const a = norm360(angle);
+
+    // Терминатор: та же геометрия, что и у основного диска.
+    const q = a <= 180 ? a : 360 - a;
+    const path = moonPath(a, radius);
+
+    // Полностью освещённый или полностью тёмный диск — без терминатора.
+    const isFull = opts.exactFull === true || (opts.exactFull === undefined && lit >= 0.999);
+    const isNew = opts.exactNew === true || (opts.exactNew === undefined && lit <= 0.001);
+
+    let body;
+    if (isFull) {
+      body = `<circle cx="0" cy="0" r="${radius}" fill="${PHASE_LIT}"/>`;
+    } else if (isNew) {
+      body = `<circle cx="0" cy="0" r="${radius}" fill="${PHASE_DARK}"/>`;
+    } else {
+      // Базовый тёмный диск, поверх — освещённая часть по контуру терминатора.
+      // Для убывающей Луны (угол > 180°) контур зеркалим, как в moonSVG,
+      // иначе освещённая сторона окажется не с той стороны.
+      const flip = a > 180 ? ' transform="scale(-1 1)"' : '';
+      body =
+        `<circle cx="0" cy="0" r="${radius}" fill="${PHASE_DARK}"/>` +
+        `<g${flip}><path d="${path}" fill="${PHASE_LIT}"/></g>`;
+    }
+
+    const label = isNew ? 'Новолуние'
+      : isFull ? 'Полнолуние'
+      : (lit > 0.5 ? 'Растущая Луна' : 'Убывающая Луна') + ', освещено ' + Math.round(lit * 100) + '%';
+
+    return `<svg class="phase-disk${opts.className ? ' ' + opts.className : ''}" viewBox="-52 -52 104 104" width="${size}" height="${size}" role="img" aria-label="${label}">
+      <defs><clipPath id="${clipId}"><circle cx="0" cy="0" r="${radius}"/></clipPath></defs>
+      <g clip-path="url(#${clipId})">${body}</g>
+      <circle cx="0" cy="0" r="${radius}" fill="none" stroke="${PHASE_RING}" stroke-width="3.5"/>
+    </svg>`;
+  }
+
   function zodiacForDate(date) {
     return zodiacSign(moonPosition(date).longitude);
   }
@@ -607,6 +681,8 @@
     moonPath,
     moonSVG,
     miniMoonSVG,
+    phaseDiskSVG,
+    PHASE_COLORS: { lit: PHASE_LIT, dark: PHASE_DARK, ring: PHASE_RING },
     formatTime,
     formatDate,
     formatWeekday,

@@ -215,14 +215,14 @@
   --spark-forecast: #d1743a;
   --moon-limb: #ccd3ea;
 
-  /* Таблица лунного календаря: светлая тема использует тёплый песочный фон. */
+  /* Таблица лунного календаря: светлая тема — светло-зелёный фон ячеек. */
   --cal-dow-bg: #fbe771;
   --cal-dow-fg: #000000;
-  --cal-day-bg: #f0d1b2;
+  --cal-day-bg: #d1f0b2;  /* RGB(209, 240, 178) */
   --cal-day-fg: #000000;
   --cal-day-off: #c00000;
   --cal-day-outside-opacity: 0.34;
-  --cal-day-weekend-bg: #f5ddc4;
+  --cal-day-weekend-bg: #dff5c6;
 
   --gradient-1: #3b4a94;
   --gradient-2: #4a57d8;
@@ -2390,22 +2390,27 @@ ol {
   color: var(--cal-day-off);
 }
 
+/* Луна сверху, знак зодиака ниже — вертикально справа от числа дня.
+   Размеры увеличены в 1,5 раза относительно прежних 26px. */
 .cal-day__marks {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 2px;
   flex: 0 0 auto;
-  padding-top: 3px;
+  padding-top: 1px;
 }
 
 .cal-day__moon {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 39px;
+  height: 39px;
   flex: 0 0 auto;
 }
 
+.cal-day__moon .phase-disk,
 .cal-day__moon .moon-svg {
   width: 100%;
   height: auto;
@@ -2413,13 +2418,88 @@ ol {
 
 .cal-day__zodiac {
   font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Arial Unicode MS", Arial, sans-serif;
-  color: #4a4a3a;
-  font-size: 18px;
+  color: #3a3a2c;
+  font-size: 27px;
   line-height: 1;
 }
 
 :root[data-theme="light"] .cal-day__zodiac {
-  color: #5a4a30;
+  color: #3f4a28;
+}
+
+/* Подпись для новолуния и полнолуния. */
+.cal-day__caption {
+  display: block;
+  margin-top: auto;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+/* Подписи на фоне ячейки: и светлая, и тёмная тема используют
+   светло-зелёный фон, поэтому текст должен быть тёмным. */
+.cal-day__caption--new {
+  color: #3f3f3f;
+}
+
+.cal-day__caption--full {
+  color: #6b4e00;
+}
+
+/* Полоска напряжённых планетных влияний внизу ячейки. */
+.cal-day__aspects {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  width: 100%;
+  cursor: help;
+}
+
+.cal-day__aspects-bar {
+  display: block;
+  flex: 1 1 auto;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--aspect-color, var(--muted-2));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+}
+
+.cal-day__aspects-count {
+  flex: 0 0 auto;
+  color: #3a3a2c;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+:root[data-theme="dark"] .cal-day__aspects-count {
+  color: #2a2a1e;
+}
+
+/* Общая всплывающая подсказка (полоска влияний и другие элементы таблицы). */
+.cal-tooltip {
+  position: fixed;
+  z-index: 120;
+  max-width: 320px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--tooltip-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: var(--shadow-overlay);
+  pointer-events: none;
+}
+
+.cal-tooltip[hidden] {
+  display: none;
 }
 
 .zodiac-glyph {
@@ -2574,33 +2654,67 @@ ol {
   border-radius: 50%;
 }
 
-/* Образцы фаз и Kp в легенде */
+/* Образцы фаз в легенде — те же цвета, что и у дисков в ячейках. */
 .phase-swatch {
-  width: 13px !important;
-  height: 13px !important;
+  width: 14px !important;
+  height: 14px !important;
   border-radius: 50% !important;
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid #000 !important;
 }
 
 .phase-swatch--new {
-  background: var(--danger);
-  border-color: transparent;
+  background: #5a5a5a;
 }
 
 .phase-swatch--full {
-  background: transparent;
-  border-color: var(--gold);
-  box-shadow: inset 0 0 0 2px var(--bg);
+  background: #f5f200;
 }
 
 .phase-swatch--waxing {
-  background: linear-gradient(90deg, var(--bg) 50%, #d8c9a4 50%);
-  border-color: transparent;
+  background: linear-gradient(90deg, #f5f200 50%, #5a5a5a 50%);
 }
 
 .phase-swatch--waning {
-  background: linear-gradient(90deg, #d8c9a4 50%, var(--bg) 50%);
-  border-color: transparent;
+  background: linear-gradient(90deg, #5a5a5a 50%, #f5f200 50%);
+}
+
+/* Образцы планетных влияний. */
+.legend-aspect {
+  width: 18px !important;
+  height: 6px !important;
+  border-radius: 3px !important;
+  border: 0 !important;
+}
+
+.legend-aspect--calm {
+  background: #8fd9a8;
+}
+
+.legend-aspect--mild {
+  background: #e8d267;
+}
+
+.legend-aspect--medium {
+  background: #e8a24f;
+}
+
+.legend-aspect--strong {
+  background: #d9534f;
+}
+
+.calendar-legend--aspects {
+  margin-top: 0;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-top: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgb(var(--tint) / 0.03);
+}
+
+.calendar-legend__note {
+  color: var(--muted-2);
+  font-weight: 600;
 }
 
 .legend-kp {
@@ -5015,11 +5129,14 @@ ol {
     font-size: 22px;
   }
   .cal-day__moon {
-    width: 20px;
-    height: 20px;
+    width: 30px;
+    height: 30px;
   }
   .cal-day__zodiac {
-    font-size: 15px;
+    font-size: 20px;
+  }
+  .cal-day__caption {
+    font-size: 0.5rem;
   }
   .cal-day__kp {
     padding: 2px 5px;
@@ -5239,11 +5356,14 @@ ol {
     font-size: 20px;
   }
   .cal-day__moon {
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
   }
   .cal-day__zodiac {
-    font-size: 13px;
+    font-size: 16px;
+  }
+  .cal-day__caption {
+    font-size: 0.44rem;
   }
   .cal-day__kp {
     padding: 2px 4px;

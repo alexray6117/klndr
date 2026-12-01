@@ -8,6 +8,7 @@
   const M = window.MoonCalc;
   const S = window.StormData;
   const H = window.Holidays;
+  const P = window.Planetary;
   const state = {
     viewYear: 0,
     viewMonth: 0,
@@ -93,6 +94,48 @@
     '</span>';
   }
 
+  /* Полоска напряжённых планетных влияний внизу ячейки.
+     Открытые элементы NASA JPL → геоцентрические долготы → аспекты 90°/180°. */
+  function aspectStrip(day) {
+    if (!P) return '';
+    let summary;
+    try {
+      summary = P.summaryFor(
+        new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), 12, 0, 0, 0),
+        moonLongitudeFor(day)
+      );
+    } catch (error) {
+      return '';
+    }
+    day.planetary = summary;
+
+    const tip = summary.meta.label + '. ' + summary.text +
+      ' Влияния рассчитаны по открытым элементам NASA JPL.';
+
+    return '<span class="cal-day__aspects cal-day__aspects--' + summary.meta.key + '" ' +
+      'style="--aspect-color:' + summary.meta.color + '" ' +
+      'data-tooltip="' + escapeHtml(tip) + '" ' +
+      'title="' + escapeHtml(tip) + '" ' +
+      'aria-hidden="true">' +
+      '<i class="cal-day__aspects-bar"></i>' +
+      (summary.list.length ? '<span class="cal-day__aspects-count">' + summary.list.length + '</span>' : '') +
+    '</span>';
+  }
+
+  function moonLongitudeFor(day) {
+    return M.moonPosition(day.date).longitude;
+  }
+
+  /* Подпись для новолуния и полнолуния под номером дня.
+     Только для дней текущего месяца и только для суток, в которые
+     действительно попадает точный момент фазы. */
+  function phaseCaption(day) {
+    if (!day.inMonth) return '';
+    if (day.isNewMoonDay) return '<span class="cal-day__caption cal-day__caption--new">Новолуние</span>';
+    if (day.isFullMoonDay) return '<span class="cal-day__caption cal-day__caption--full">Полнолуние</span>';
+    return '';
+  }
+
   /* Итог недели: преобладающая фаза и геомагнитный фон за 7 дней. */
   function weekSummary(week) {
     const inMonth = week.days.filter((day) => day.inMonth);
@@ -174,21 +217,28 @@
         const storm = stormForDate(day.date);
         const stormLabel = storm ? S.classFor(storm.kp).label + ', Kp ' + storm.kp.toFixed(1) : 'нет данных Kp';
         const holidayNote = off ? (H && H.reason(day.date) ? H.reason(day.date) + ', ' : 'нерабочий день, ') : '';
+        const planetNote = day.planetary ? ' Напряжённые планетные влияния: ' + day.planetary.text : '';
         const label = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(day.date) +
-          ', ' + holidayNote + day.phaseName + ', Луна в ' + M.zodiacIn(day.zodiac) + ', ' + stormLabel;
+          ', ' + holidayNote + day.phaseName + ', Луна в ' + M.zodiacIn(day.zodiac) + ', ' + stormLabel + planetNote;
 
         html += '<button type="button" role="gridcell" class="' + classes.join(' ') + '" ' +
           'data-date="' + key + '" aria-selected="' + (key === selectedKey) + '" aria-label="' + escapeHtml(label) + '">' +
           '<span class="cal-day__head">' +
             '<span class="cal-day__num">' + day.date.getDate() + '</span>' +
+            /* Луна сверху, знак зодиака ниже — вертикально справа от числа. */
             '<span class="cal-day__marks">' +
-              '<span class="cal-day__moon">' + M.miniMoonSVG(day.angle, 30) + '</span>' +
+              '<span class="cal-day__moon">' + M.phaseDiskSVG(day.angle, 39, {
+                exactNew: day.isNewMoonDay,
+                exactFull: day.isFullMoonDay
+              }) + '</span>' +
               '<span class="cal-day__zodiac" title="Луна в знаке ' + escapeHtml(day.zodiac.name) + '">' +
                 '<span class="zodiac-glyph">' + day.zodiac.symbol + '</span>' +
               '</span>' +
             '</span>' +
           '</span>' +
+          phaseCaption(day) +
           kpCell(day) +
+          aspectStrip(day) +
         '</button>';
       });
       html += '</div>';
@@ -375,6 +425,7 @@
     state.viewMonth = state.selected.getMonth() + 1;
 
     initCurrentSummary();
+    initTooltips();
     renderAll();
 
     const prev = document.querySelector('[data-cal-prev]');
@@ -443,6 +494,57 @@
   function updateHolidayStatus() {
     const node = document.querySelector('[data-holiday-status]');
     if (node && H) node.textContent = H.statusLabel();
+  }
+
+  /* Всплывающая подсказка для полоски планетных влияний.
+     Используем один общий элемент, чтобы не плодить узлы в таблице. */
+  let tooltipNode = null;
+
+  function ensureTooltip() {
+    if (tooltipNode) return tooltipNode;
+    tooltipNode = document.createElement('div');
+    tooltipNode.className = 'cal-tooltip';
+    tooltipNode.setAttribute('role', 'tooltip');
+    tooltipNode.hidden = true;
+    document.body.appendChild(tooltipNode);
+    return tooltipNode;
+  }
+
+  function showTooltip(target) {
+    const text = target.getAttribute('data-tooltip');
+    if (!text) return;
+    const tip = ensureTooltip();
+    tip.textContent = text;
+    tip.hidden = false;
+    const rect = target.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    // Держим подсказку в пределах окна.
+    let left = rect.left + rect.width / 2 - tipRect.width / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+    let top = rect.top - tipRect.height - 8;
+    if (top < 8) top = rect.bottom + 8;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+
+  function hideTooltip() {
+    if (tooltipNode) tooltipNode.hidden = true;
+  }
+
+  function initTooltips() {
+    document.addEventListener('pointerover', (event) => {
+      const target = event.target.closest('[data-tooltip]');
+      if (target) showTooltip(target);
+    });
+    document.addEventListener('pointerout', (event) => {
+      if (event.target.closest('[data-tooltip]')) hideTooltip();
+    });
+    document.addEventListener('focusin', (event) => {
+      const target = event.target.closest('[data-tooltip]');
+      if (target) showTooltip(target);
+    });
+    document.addEventListener('focusout', () => hideTooltip());
+    window.addEventListener('scroll', hideTooltip, { passive: true });
   }
 
   document.addEventListener('DOMContentLoaded', init);

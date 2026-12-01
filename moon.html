@@ -136,6 +136,15 @@
               <span class="calendar-legend__holiday"><i class="legend-holiday"></i> выходной и праздник</span>
             </div>
 
+            <div class="calendar-legend calendar-legend--aspects">
+              <span class="calendar-legend__title">Планетные влияния</span>
+              <span><i class="legend-aspect legend-aspect--calm"></i> спокойно</span>
+              <span><i class="legend-aspect legend-aspect--mild"></i> слабые</span>
+              <span><i class="legend-aspect legend-aspect--medium"></i> умеренные</span>
+              <span><i class="legend-aspect legend-aspect--strong"></i> сильные</span>
+              <span class="calendar-legend__note">полоска внизу ячейки — квадратуры и оппозиции планет и Луны; наведите, чтобы увидеть подробности</span>
+            </div>
+
             <div class="calendar-table" data-calendar-grid role="grid" aria-label="Календарь лунных фаз на месяц"></div>
             <p class="calendar-scroll-hint">Таблица прокручивается по горизонтали — смахните, чтобы увидеть все дни недели.</p>
 
@@ -318,10 +327,11 @@
         </div>
         <div class="footer__col footer__sources">
           <h3>Открытые данные</h3>
-          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus. Нерабочие дни — производственный календарь isdayoff.ru.</p>
+          <p>Геомагнитная обстановка — NOAA SWPC и GFZ Potsdam. Астрономические величины рассчитываются по алгоритмам Meeus, положения планет — по открытым элементам NASA JPL. Нерабочие дни — производственный календарь isdayoff.ru.</p>
           <div class="footer__source-links">
             <a href="https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a>
             <a href="https://kp.gfz.de/" target="_blank" rel="noopener noreferrer">GFZ Kp ↗</a>
+            <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener noreferrer">NASA JPL ↗</a>
             <a href="https://isdayoff.ru/" target="_blank" rel="noopener noreferrer">isdayoff.ru ↗</a>
           </div>
         </div>
@@ -334,6 +344,7 @@
   </footer>
 
   <script src="assets/js/moon.js"></script>
+  <script src="assets/js/planets.js"></script>
   <script src="assets/js/storms-data.js"></script>
   <script src="assets/js/holidays.js"></script>
   <script src="assets/js/main.js"></script>
