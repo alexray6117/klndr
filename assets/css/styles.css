@@ -5422,6 +5422,66 @@ ol {
   }
 }
 
+/* ---------- Уmnye mins (liter_data.js + liter-card.js) ----------
+   Тё-thoughts of the old maxims: fixed block under the header, centered.
+   The timing is set only in liter-card.js (custom property --fade-ms). */
+.liter-card {
+  position: fixed;                            /* floats over the content */
+  top: calc(var(--header-h) + 26px);          /* just under the main menu */
+  left: 50%;
+  z-index: 90;                                /* over the header, under tooltips */
+  max-width: 600px;
+  width: 88%;                                 /* adaptive on phones */
+  box-sizing: border-box;
+  padding: 36px 40px;                         /* generous inner margin */
+  background: #ffeb87;                        /* yellow-beige, warm tint */
+  color: #2b2415;                             /* dark, readable text */
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(80, 60, 0, .28), 0 3px 12px rgba(0, 0, 0, .35);
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;   /* «вет-hikh за-pov-daevy» */
+
+  /* Initial state: invisible and slightly raised; JS makes it appear */
+  opacity: 0;
+  transform: translateX(-50%) translateY(14px);
+  transition:
+    opacity   var(--fade-ms, 3000ms) ease-in-out,
+    transform var(--fade-ms, 3000ms) ease-out;
+}
+
+/* Heading (theme) and body (text) of the record */
+.liter-theme {
+  margin: 0 0 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #5a4a24;
+}
+.liter-text {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* State «visible»: set by JS for the 3s fade-in, kept during the hold */
+.liter-card.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Final state: after the fade-out the block stays out of the layout */
+.liter-card.finished {
+  visibility: hidden;
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .liter-card { padding: 28px 22px; width: 92%; }
+  .liter-text { font-size: 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -5434,5 +5494,11 @@ ol {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+  /* «Уmnye mins» is exempt: its 3s appear / 10s stay / 3s fade is part of
+     the task itself, so the global rule above must not shorten it. */
+  .liter-card,
+  .liter-card.visible {
+    transition-duration: var(--fade-ms, 3000ms) !important;
   }
 }

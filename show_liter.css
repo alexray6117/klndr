@@ -1,0 +1,85 @@
+/* Styles for the thought card (show_liter.html).
+   The timing is set only in show_liter.js (custom property --fade-ms). */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #f7f1e3;                 /* warm paper background */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.page-title {
+  margin: 0 0 28px;
+  font-size: 1.4rem;
+  font-weight: normal;
+  font-style: italic;
+  color: #6b5b3e;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- The card ---------- */
+.liter-card {
+  max-width: 600px;
+  width: 88%;                             /* adaptive on phones */
+  box-sizing: border-box;
+  padding: 40px 44px;                     /* generous inner margin */
+  background: #ffeb87;                    /* yellow-beige, warm tint */
+  color: #2b2415;                         /* dark, readable text */
+  border-radius: 18px;                    /* rounded corners */
+  box-shadow: 0 10px 30px rgba(80, 60, 0, .25);
+  text-align: center;
+
+  /* Initial state: invisible and slightly raised; JS will make it appear */
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity   var(--fade-ms, 3000ms) ease-in-out,
+    transform var(--fade-ms, 3000ms) ease-out;
+}
+
+/* Heading (theme) and body (text) of the record, both via getLiter() */
+.liter-theme {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #5a4a24;
+}
+.liter-text {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* State «visible»: set by JS for the 3s fade-in, kept during the hold */
+.liter-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Final state: after the fade-out the card stays out of the layout */
+.liter-card.finished {
+  visibility: hidden;
+  display: none;
+}
+
+/* Fallback message when liter.json could not be loaded (e.g. file://) */
+.hint {
+  max-width: 600px;
+  padding: 16px 24px;
+  text-align: center;
+  color: #7a4b12;
+  font-family: Consolas, monospace;
+  font-size: .9rem;
+}
+
+@media (max-width: 480px) {
+  .liter-card { padding: 28px 22px; }
+  .liter-text { font-size: 1rem; }
+}
