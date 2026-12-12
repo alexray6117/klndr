@@ -5501,4 +5501,117 @@ ol {
   .liter-card.visible {
     transition-duration: var(--fade-ms, 3000ms) !important;
   }
+  /* Rune block is exempt too: the 3s fade-in is part of the ritual. */
+  .rune-card,
+  .rune-card.visible {
+    transition-duration: 3000ms !important;
+  }
+}
+
+/* ---------- «Вытащить руну» (runes_data.js + runes-card.js) ----------
+   Вид и поведение взяты из show_runes.html: золотая кнопка, жёлтый
+   «ветхий» блок с плавным проявлением за 3s и закрытием по крестику. */
+.btn--rune {
+  background: linear-gradient(#ffe9a8, #e8c76a);
+  color: #2b2115;
+  border: 1px solid #a8853c;
+  border-radius: 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.05em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+}
+
+.btn--rune:hover {
+  box-shadow: 0 9px 22px rgba(0, 0, 0, .5);
+}
+
+.btn--rune:active {
+  transform: translateY(1px);
+}
+
+.rune-card {
+  position: fixed;                            /* floats over the content, no layout gap */
+  top: 50%;
+  left: 50%;
+  z-index: 90;                                /* like .liter-card: over the header */
+  transform: translate(-50%, -50%);
+  width: min(600px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 44px 40px 40px;                    /* generous inner margin, ~30-40px */
+  background: #ffeb87;                        /* yellow-beige, warm tint */
+  color: #2b2115;                             /* dark, readable text */
+  border-radius: 18px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .5);
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+
+  /* Hidden state: fully transparent; visibility with a delay keeps the
+     block painted until the fade-out has actually finished. */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 3000ms ease, visibility 0s linear 3000ms;
+}
+
+.rune-card.visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 3000ms ease, visibility 0s;
+}
+
+/* close cross — right top corner of the block */
+.rune-card__close {
+  position: sticky;
+  top: 4px;
+  float: right;
+  margin: -18px -24px 0 0;
+  border: none;
+  background: transparent;
+  font: 28px/1 Georgia, serif;
+  color: #6b5320;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+.rune-card__close:hover { color: #000; }
+
+.rune-card__title { margin: 0 0 6px; font-size: 26px; }
+.rune-card__pos {
+  font-style: italic;
+  letter-spacing: .08em;
+  margin-bottom: 18px;
+  color: #6b5320;
+}
+.rune-card__img {
+  display: block;
+  margin: 0 auto 22px;
+  max-width: 160px;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(107, 83, 32, .5);
+  border-radius: 10px;
+  background: #fff8dd;
+  padding: 8px;
+}
+.rune-card__text {
+  white-space: pre-line;                      /* keeps the source paragraphs */
+  font-size: 16.5px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* link to the full description — under the text */
+.rune-card__link {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 14px;
+  font-style: italic;
+  color: #6b5320;
+}
+.rune-card__link:hover { color: #000; }
+
+@media (max-width: 480px) {
+  .rune-card { padding: 36px 18px 30px; border-radius: 12px; }
+  .rune-card__title { font-size: 22px; }
+  .rune-card__text { font-size: 15px; }
 }

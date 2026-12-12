@@ -1,0 +1,66 @@
+:link {color :0000CD; text-decoration: none;}
+:visited {color: #808080;text-decoration:none;}
+:hover {color: FF4500;text-decoration: none;}
+
+/* Текст библиотеки */
+
+h5.lib { /* Навигация */
+	font : bold 14pt Arial, Helvetica, sans-serif;
+	color : #000099;
+	text-align : center;
+}
+
+div.lib, div.lib_c, div.indno, div.epg1, div.epg2 {
+	font : 14pt "Times New Roman", Times, serif;
+}
+
+div.lib { /* Основной текст */
+	text-align : justify;
+	text-indent : 20pt;
+}
+
+div.lib_c { /* Основной текст */
+	text-align : center;
+}
+
+div.indno, div.epg1 { /* Абзац без отступа, Эпиграф */
+	text-align : justify;
+}
+
+div.epg2 { /* Эпиграф */
+	text-align : right;
+}
+
+td.l, td.r, td.c {
+	font : 14pt "Times New Roman", Times, serif;
+}
+
+td.l {text-align : left;}
+td.r {text-align : right;}
+td.c {text-align : center;}
+
+h3.z1, h3.z2, h3.z3, h3.z4 { /* Заголовки в тексте*/
+	font : bold "Times New Roman", Times, serif;
+	text-align : center;
+}
+
+h3.z1 {	font-size : 19pt;}
+h3.z2 {	font-size : 17pt;}
+h3.z3 {	font-size : 15pt;}
+h3.z4 {	font-size : 13pt;}
+
+/* Оглавление книги */
+
+div.ogl1, div.ogl2, div.ogl3, div.ogl4 { 
+	font : 14pt "Times New Roman", Times, serif;
+	text-align : justify;
+}
+
+div.ogl2 {text-indent : 15pt;}
+div.ogl3 {text-indent : 30pt;}
+div.ogl4 {text-indent : 45pt;}
+
+p.avtor {
+	font : 13pt "Times New Roman", Times, serif;
+	text-align : right;
+}
