@@ -2,7 +2,7 @@
 param(
   [string]$Theme = 'light',
   [int[]]$Widths = @(320, 360, 390, 430),
-  [string]$Pages = 'index.html,moon.html,storms.html,tips.html,about.html,contacts.html'
+  [string]$Pages = 'index.html,moon.html,storms.html,tips.html,about.html'
 )
 
 $ErrorActionPreference = 'Continue'

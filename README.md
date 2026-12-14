@@ -16,8 +16,7 @@ python -m http.server 4173 --bind 127.0.0.1
 - `moon.html` — лунный календарь на месяц: таблица по неделям с фазами, лунными сутками, титхи, знаком зодиака и геомагнитным фоном, выбор дня и панель подробностей.
 - `storms.html` — Kp-индекс, классы G1–G5, интерактивный график, тепловая карта и список ожидаемых бурь.
 - `tips.html` — советы, фильтр по темам и интерактивный чек-лист.
-- `about.html` — концепция, принципы, методика и открытые источники.
-- `contacts.html` — команда, форма обратной связи через почтовый клиент и FAQ-аккордеон.
+- `about.html` — концепция, принципы, методика, открытые источники и FAQ-аккордеон.
 
 ## Данные
 
@@ -98,7 +97,6 @@ python -m http.server 4173 --bind 127.0.0.1
 ├── storms.html
 ├── tips.html
 ├── about.html
-├── contacts.html
 ├── assets/
 │   ├── css/styles.css
 │   ├── js/theme-init.js
@@ -112,7 +110,7 @@ python -m http.server 4173 --bind 127.0.0.1
 │   ├── js/calendar.js
 │   ├── js/storms.js
 │   ├── js/tips.js
-│   ├── js/contacts.js
+│   ├── js/faq.js
 │   ├── img/og-cover.png
 │   └── favicon.svg
 └── site.webmanifest

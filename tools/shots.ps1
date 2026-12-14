@@ -3,7 +3,7 @@
 # parameter that theme-init.js understands only in this local test harness.
 param(
   [string]$Label = 'light',
-  [string]$Pages = 'home,moon,storms,tips,about,contacts',
+  [string]$Pages = 'home,moon,storms,tips,about',
   [int]$Width = 1440,
   [int]$Height = 1100
 )
@@ -16,7 +16,7 @@ New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
 $map = @{
   home = 'index.html'; moon = 'moon.html'; storms = 'storms.html'
-  tips = 'tips.html'; about = 'about.html'; contacts = 'contacts.html'
+  tips = 'tips.html'; about = 'about.html'
 }
 
 foreach ($name in $Pages.Split(',')) {

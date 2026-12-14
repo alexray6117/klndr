@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070814">
-  <title>О сайте — концепция, методика и источники | Луна и бури</title>
-  <meta name="description" content="Как устроен проект «Луна и бури»: зачем объединять лунный календарь и геомагнитный прогноз, какие открытые данные используются и где границы точности.">
-  <meta property="og:title" content="О сайте «Луна и бури» — концепция и методика">
-  <meta property="og:description" content="Принципы работы, астрономические расчёты, NOAA SWPC и честные границы прогноза.">
+  <title>О сайте — методика, источники и частые вопросы | Луна и бури</title>
+  <meta name="description" content="Как устроен проект «Луна и бури»: зачем объединять лунный календарь и геомагнитный прогноз, какие открытые данные используются, где границы точности и ответы на частые вопросы.">
+  <meta property="og:title" content="О сайте «Луна и бури» — методика, источники и FAQ">
+  <meta property="og:description" content="Принципы работы, астрономические расчёты, NOAA SWPC, честные границы прогноза и частые вопросы.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/og-cover.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -46,7 +46,6 @@
         <a href="storms.html" data-nav="storms">Магнитные бури</a>
         <a href="tips.html" data-nav="tips">Ветхие заповеди</a>
         <a href="about.html" data-nav="about">О сайте</a>
-        <a href="contacts.html" data-nav="contacts">Контакты и FAQ</a>
       </nav>
       <div class="header__actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Включить светлую тему" title="Светлая тема">
@@ -293,6 +292,88 @@
       </div>
     </section>
 
+    <section class="section section--tight" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-aside reveal">
+            <span class="eyebrow eyebrow--gold">FAQ</span>
+            <h2>Частые вопросы</h2>
+            <p>Собрали то, что спрашивают чаще всего: о точности фаз, источниках Kp и границах влияния бурь на здоровье.</p>
+            <div class="faq-aside__note">
+              <strong>Не нашли ответ?</strong>
+              <p>Напишите на <a href="mailto:hello@luna-buri.ru" style="color:var(--text-soft);text-decoration:underline;text-underline-offset:2px">hello@luna-buri.ru</a>. Мы дополняем FAQ реальными вопросами.</p>
+            </div>
+          </div>
+
+          <div class="faq-list" data-faq-list>
+            <div class="faq-item is-open">
+              <button class="faq-question" type="button" aria-expanded="true">
+                Насколько точны фазы Луны на сайте?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Мы используем геоцентрические долготы Солнца и Луны по усечённым рядам Meeus. Для фаз точность составляет примерно 1–2 часа, для освещённости — около 0,5%. Время отображается в вашем местном часовом поясе. Расхождения с другими календарями возможны из-за разных алгоритмов и часовых поясов.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Откуда берутся данные о магнитных бурях?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Основной источник — публичные JSON-продукты NOAA Space Weather Prediction Center: наблюдённый планетарный Kp-индекс и трёхдневный прогноз. Если NOAA недоступен, сайт пытается получить nowcast GFZ Potsdam, затем использует последние сохранённые данные. В крайнем случае включается явно помеченный демо-режим.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Что такое Kp-индекс и класс G?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Kp — планетарный индекс геомагнитной активности по трёхчасовым интервалам, от 0 до 9. Значения от 5 соответствуют буре: G1 — слабая, G2 — умеренная, G3 — сильная, G4 — очень сильная, G5 — экстремальная. Чем выше Kp, тем вероятнее помехи связи и выраженнее нагрузка на чувствительных людей.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Почему иногда показывается демо-прогноз?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Если браузер не может получить данные NOAA или GFZ (нет сети, блокировка, сбой сервиса), сайт не должен выглядеть пустым. Мы показываем демонстрационные значения, но всегда явно помечаем их как «Демо-данные» и указываем причину. Это позволяет проверить интерфейс без риска принять вымышленные цифры за реальные.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Может ли магнитная буря ухудшить самочувствие?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>У части людей геомагнитные возмущения совпадают с головной болью, усталостью, нарушениями сна и изменениями давления. При этом индивидуальная реакция сильно различается, а причинно-следственная связь изучена не до конца. Мы даём контекст и мягкие практики, но не утверждаем, что буря обязательно вызовет симптом.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Нужно ли заранее пить лекарства?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Нет. Сайт не даёт медицинских рекомендаций и не заменяет врача. Если у вас есть хронические заболевания, схему лечения обсуждайте только со специалистом. Прогноз бурь может помочь выбрать более щадящий режим дня, но не является показанием к приёму препаратов.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Почему лунный день не совпадает с другим сайтом?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Лунные сутки в разных традициях считают по-разному: от новолуния, от восхода Луны или по 30-частной долготной системе (титхи). Мы используем систему титхи: 30 долей по 12° от новолуния. Кроме того, на результат влияет часовой пояс и точность эфемерид. Поэтому номер дня может отличаться на 1 — это нормально.</p></div></div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                Можно ли пользоваться сайтом без интернета?
+                <span data-icon="chevronDown"></span>
+              </button>
+              <div class="faq-answer"><div><p>Лунная часть рассчитывается прямо в браузере, поэтому фазы и календарь доступны без сети после загрузки страницы. Геомагнитные данные требуют подключения, но последний успешный ответ кэшируется на несколько часов. Если сети нет совсем, отображается демо-режим с явной пометкой.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--tight">
       <div class="container">
         <div class="cta-panel reveal">
@@ -301,8 +382,8 @@
             <h2>Расскажите, чего не хватает</h2>
             <p>Мы читаем обратную связь и уточняем методику. Если нашли неточность в данных или хотите предложить раздел — напишите нам.</p>
             <div class="cta-panel__actions">
-              <a class="btn btn--primary" href="contacts.html">Контакты и FAQ <span data-icon="arrow"></span></a>
-              <a class="btn btn--ghost" href="contacts.html#faq">Частые вопросы <span data-icon="info"></span></a>
+              <a class="btn btn--primary" href="mailto:hello@luna-buri.ru">Написать нам <span data-icon="mail"></span></a>
+              <a class="btn btn--ghost" href="#faq">Частые вопросы <span data-icon="info"></span></a>
             </div>
           </div>
           <div class="cta-panel__moon" aria-hidden="true" style="display:grid;place-items:center">
@@ -341,7 +422,6 @@
             <li><a href="storms.html">Магнитные бури</a></li>
             <li><a href="tips.html">Ветхие заповеди</a></li>
             <li><a href="about.html">О сайте</a></li>
-            <li><a href="contacts.html">Контакты и FAQ</a></li>
           </ul>
         </div>
         <div class="footer__col">
@@ -351,7 +431,7 @@
             <li><a href="moon.html#calendar">Календарь на месяц</a></li>
             <li><a href="storms.html#forecast">Прогноз бурь</a></li>
             <li><a href="about.html#sources">Источники данных</a></li>
-            <li><a href="contacts.html#faq">Частые вопросы</a></li>
+            <li><a href="about.html#faq">Частые вопросы</a></li>
           </ul>
         </div>
         <div class="footer__col footer__sources">
@@ -373,6 +453,7 @@
   <script src="assets/js/moon.js"></script>
   <script src="assets/js/storms-data.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/faq.js"></script>
 </body>
 </html>
 
