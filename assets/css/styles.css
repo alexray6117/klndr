@@ -5422,7 +5422,7 @@ ol {
   }
 }
 
-/* ---------- Уmnye mins (liter_data.js + liter-card.js) ----------
+/* ---------- Умные мысли (liter_data.js + liter-card.js) ----------
    Тё-thoughts of the old maxims: fixed block under the header, centered.
    The timing is set only in liter-card.js (custom property --fade-ms). */
 .liter-card {
@@ -5495,7 +5495,7 @@ ol {
     opacity: 1;
     transform: none;
   }
-  /* «Уmnye mins» is exempt: its 3s appear / 10s stay / 3s fade is part of
+  /* «Умные мысли» is exempt: its 3s appear / 10s stay / 3s fade is part of
      the task itself, so the global rule above must not shorten it. */
   .liter-card,
   .liter-card.visible {
